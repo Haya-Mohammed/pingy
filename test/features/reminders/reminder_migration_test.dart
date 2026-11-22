@@ -1,3 +1,5 @@
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+
 import 'dart:convert';
 
 import 'package:remindme_app/features/reminders/data/repositories/reminder_repository_impl.dart';
@@ -23,8 +25,83 @@ class MemorySource implements ReminderLocalDataSource {
   Future<void> delete(int id) async => rows.remove(id);
 }
 
+class FailingMarkerStore extends InMemorySharedPreferencesStore {
+  FailingMarkerStore() : super.empty();
+  bool failNextMarker = true;
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    if (key == 'flutter.reminders_schema_v2_complete' && failNextMarker) {
+      failNextMarker = false;
+      return false;
+    }
+    return super.setValue(valueType, key, value);
+  }
+}
+
+String legacyRows(List<int> ids) => jsonEncode([
+  for (final id in ids)
+    {
+      'id': id,
+      'title': 'Reminder $id',
+      'notes': '',
+      'dueAt': '2028-01-01T12:00:00',
+    },
+]);
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'failed marker write is retried before deletion survives restart',
+    () async {
+      SharedPreferences.resetStatic();
+      final previousStore = SharedPreferencesStorePlatform.instance;
+      SharedPreferencesStorePlatform.instance = FailingMarkerStore();
+      addTearDown(() {
+        SharedPreferencesStorePlatform.instance = previousStore;
+        SharedPreferences.resetStatic();
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('reminders_v1', legacyRows([1]));
+      final source = MemorySource()..interrupt = false;
+      ReminderRepositoryImpl repository(SharedPreferences p) =>
+          ReminderRepositoryImpl(
+            source,
+            migrate: () => migrateLegacyReminders(p, source, DateTime(2027)),
+          );
+      final repo = repository(prefs);
+      await expectLater(repo.getAll(), throwsStateError);
+      await repo.delete(1);
+      SharedPreferences.resetStatic();
+      final restarted = repository(await SharedPreferences.getInstance());
+      expect(await restarted.getAll(), isEmpty);
+    },
+  );
+
+  test('retry removes deleted legacy rows and preserves unrelated destination rows', () async {
+    SharedPreferences.setMockInitialValues({
+      'reminders_v1': legacyRows([1, 2]),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final source = MemorySource();
+    Future<void> run() => migrateLegacyReminders(prefs, source, DateTime(2027));
+    await expectLater(run(), throwsStateError);
+    expect(source.rows.keys, [1]);
+    source.interrupt = false;
+    await source.put(
+      ReminderModel.fromDomain(
+        Reminder(
+          id: 8,
+          title: 'Local',
+          schedule: OneTimeSchedule(DateTime(2028), minute: 0),
+        ),
+      ),
+    );
+    await prefs.setString('reminders_v1', legacyRows([2]));
+    await run();
+    expect(source.rows.keys, unorderedEquals([2, 8]));
+  });
   test(
     'interrupted migration preserves legacy records and resumes by ID',
     () async {

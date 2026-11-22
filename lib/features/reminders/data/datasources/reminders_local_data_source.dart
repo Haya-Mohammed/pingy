@@ -31,6 +31,8 @@ Future<void> migrateLegacyReminders(
   DateTime now,
 ) async {
   const marker = 'reminders_schema_v2_complete';
+  const legacyOrigin = 'importedFromRemindersV1';
+  await preferences.reload();
   if (preferences.getBool(marker) == true) return;
   final raw = preferences.getString('reminders_v1');
   final rows = raw == null ? <dynamic>[] : jsonDecode(raw) as List;
@@ -42,24 +44,31 @@ Future<void> migrateLegacyReminders(
     }
     final due = old.dueAt.toLocal();
     final active = due.isAfter(now);
-    await source.put(
-      ReminderModel.fromDomain(
-        Reminder(
-          id: old.id,
-          title: old.title,
-          message: old.notes,
-          enabled: active,
-          oneTimeStatus: active
-              ? OneTimeStatus.scheduled
-              : OneTimeStatus.missed,
-          schedule: OneTimeSchedule(due, minute: due.hour * 60 + due.minute),
-        ),
+    final imported = ReminderModel.fromDomain(
+      Reminder(
+        id: old.id,
+        title: old.title,
+        message: old.notes,
+        enabled: active,
+        oneTimeStatus: active ? OneTimeStatus.scheduled : OneTimeStatus.missed,
+        schedule: OneTimeSchedule(due, minute: due.hour * 60 + due.minute),
       ),
     );
+    // Write ownership with the record so an interruption cannot split the two.
+    await source.put(
+      ReminderModel.fromJson({...imported.toJson(), legacyOrigin: true}),
+    );
+  }
+  for (final record in await source.loadAll()) {
+    final fields = record.toJson();
+    final id = fields['id'] as int;
+    if (fields[legacyOrigin] == true && !expectedIds.contains(id)) {
+      await source.delete(id);
+    }
   }
   final migratedIds = (await source.loadAll())
+      .where((row) => row.toJson()[legacyOrigin] == true)
       .map((row) => row.id)
-      .where(expectedIds.contains)
       .toList();
   if (migratedIds.length != rows.length ||
       !migratedIds.toSet().containsAll(expectedIds)) {
