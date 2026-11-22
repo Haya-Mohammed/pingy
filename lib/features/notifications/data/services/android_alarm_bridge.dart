@@ -1,0 +1,53 @@
+import 'package:flutter/services.dart';
+
+import '../../../reminders/data/models/reminder_model.dart';
+import '../../../reminders/domain/entities/reminder.dart';
+import '../../../reminders/domain/entities/reminder_sound.dart';
+import '../../../settings/domain/entities/app_reminder_settings.dart';
+
+class AndroidAlarmBridge {
+  static const _channel = MethodChannel('remindme/reminder_scheduler');
+  const AndroidAlarmBridge();
+
+  Future<int> replaceSnapshot({
+    required int revision,
+    required Iterable<Reminder> reminders,
+    required AppReminderSettings settings,
+  }) async {
+    final accepted = await _channel.invokeMethod<int>('replaceSnapshot', {
+      'schemaVersion': 1,
+      'revision': revision,
+      'reminders': [
+        for (final reminder in reminders)
+          ReminderModel.fromDomain(reminder).toJson(),
+      ],
+      'defaultSound': switch (settings.defaultSound) {
+        DefaultSound() => {'type': 'default'},
+        DeviceUriSound(:final uri) => {'type': 'deviceUri', 'uri': uri},
+        PickedDocumentSound(:final uri) => {
+          'type': 'pickedDocument',
+          'uri': uri,
+        },
+      },
+      'snoozeMinutes': settings.snoozeMinutes,
+    });
+    if (accepted != revision) {
+      throw StateError(
+        'Android did not acknowledge snapshot revision $revision',
+      );
+    }
+    return revision;
+  }
+
+  /// Acknowledge only events whose effects have already been persisted in Hive.
+  Future<List<Map<String, Object?>>> drainDeliveryJournal({
+    List<String> acknowledgedEventIds = const [],
+  }) async {
+    final entries = await _channel.invokeListMethod<Map>(
+      'drainDeliveryJournal',
+      {'acknowledgedEventIds': acknowledgedEventIds},
+    );
+    if (entries == null) throw StateError('Missing Android delivery journal');
+    return [for (final entry in entries) Map<String, Object?>.from(entry)];
+  }
+}

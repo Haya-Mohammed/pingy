@@ -1,0 +1,103 @@
+package com.example.remindme_app
+
+import io.flutter.plugin.common.StandardMessageCodec
+import java.io.File
+import android.system.Os
+import java.nio.ByteBuffer
+
+internal class ReminderScheduleStore(
+    directory: File,
+    private val replaceFile: (File, File) -> Unit = { source, target -> Os.rename(source.path, target.path) }
+) {
+    private val snapshot = File(directory, "reminder-rules-v1")
+    private val journal = File(directory, "reminder-delivery-v1")
+
+    companion object {
+        // The activity and background receivers may open distinct store instances.
+        private val lock = Any()
+    }
+
+    private fun read(file: File): Any? {
+        if (!file.exists()) return null
+        return StandardMessageCodec.INSTANCE.decodeMessage(ByteBuffer.wrap(file.readBytes()))
+    }
+
+    private fun write(file: File, value: Any) {
+        val encoded = requireNotNull(StandardMessageCodec.INSTANCE.encodeMessage(value))
+        val bytes = ByteArray(encoded.position())
+        encoded.flip()
+        encoded.get(bytes)
+        val temporary = File.createTempFile(file.name, ".tmp", file.parentFile)
+        try {
+            temporary.outputStream().use {
+                it.write(bytes)
+                it.fd.sync()
+            }
+            // Android's same-directory rename atomically replaces the old file.
+            replaceFile(temporary, file)
+        } finally {
+            temporary.delete()
+        }
+    }
+
+    fun readSnapshot(): Map<*, *>? = synchronized(lock) { read(snapshot) as Map<*, *>? }
+
+    fun replaceSnapshot(value: Map<*, *>): Long = synchronized(lock) {
+        require(integer(value["schemaVersion"]) == 1L) { "Unsupported schemaVersion" }
+        val revision = integer(value["revision"])
+        require(revision >= 0)
+        val previous = readSnapshot()
+        if (previous != null) {
+            val accepted = integer(previous["revision"])
+            if (revision == accepted && previous == value) return@synchronized revision
+            require(revision > accepted) { "Stale or conflicting snapshot revision" }
+        }
+        require(integer(value["snoozeMinutes"]) > 0)
+        validateSound(value["defaultSound"])
+        val ids = mutableSetOf<Long>()
+        for (row in requireNotNull(value["reminders"] as? List<*>)) {
+            require(row is Map<*, *>)
+            require(ids.add(integer(row["id"]))) { "Duplicate reminder id" }
+            require(!(row["title"] as? String).isNullOrBlank())
+            require(row["message"] is String && row["vibrate"] is Boolean)
+            require(row["iconKey"] == null || row["iconKey"] is String)
+            validateSound(row["sound"])
+            NativeRule.parse(row)
+        }
+        write(snapshot, value)
+        revision
+    }
+
+    private fun validateSound(value: Any?) {
+        require(value is Map<*, *>)
+        when (value["type"]) {
+            "default" -> Unit
+            "deviceUri", "pickedDocument" -> require(!(value["uri"] as? String).isNullOrBlank())
+            else -> throw IllegalArgumentException("Unknown sound type")
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun entries() = read(journal) as List<Map<String, Any?>>? ?: emptyList()
+
+    fun appendDelivery(entry: Map<String, Any?>) = synchronized(lock) {
+        val occurrence = entry["occurrenceId"]
+        require(occurrence is String && occurrence.isNotBlank())
+        val result = entry["result"]
+        require(result in listOf("fired", "missed", "dismissed", "snoozed"))
+        val eventId = "$occurrence:$result"
+        val current = entries()
+        if (current.none { it["eventId"] == eventId }) {
+            write(journal, current + (entry + ("eventId" to eventId)))
+        }
+    }
+
+    fun drainDeliveryJournal(acknowledgedEventIds: List<String> = emptyList()): List<Map<String, Any?>> =
+        synchronized(lock) {
+            val current = entries()
+            val acknowledged = acknowledgedEventIds.toSet()
+            val remaining = current.filterNot { it["eventId"] in acknowledged }
+            if (remaining.size != current.size) write(journal, remaining)
+            remaining
+        }
+}
