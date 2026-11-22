@@ -86,6 +86,29 @@ void main() {
     expect(utc.next(rule, monday)!.toUtc(), DateTime.utc(2026, 11, 23, 9));
     expect(ny.next(rule, monday)!.toUtc(), DateTime.utc(2026, 11, 23, 14));
   });
+  test('paused scheduled one-time reminders still require a future time', () {
+    final past = OneTimeSchedule(
+      monday.subtract(const Duration(days: 1)),
+      minute: 0,
+    );
+    expect(
+      () => utc.validateForSave(reminder(past, enabled: false), after: monday),
+      throwsArgumentError,
+    );
+    final future = OneTimeSchedule(monday, minute: 1);
+    utc.validateForSave(reminder(future, enabled: false), after: monday);
+  });
+  test('title preserves its original spacing and rejects blank text', () {
+    final schedule = OneTimeSchedule(monday, minute: 0);
+    expect(
+      Reminder(id: 1, title: ' Walk ', schedule: schedule).title,
+      ' Walk ',
+    );
+    expect(
+      () => Reminder(id: 1, title: '  ', schedule: schedule),
+      throwsArgumentError,
+    );
+  });
   test('invalid inputs are rejected before scheduling', () {
     expect(
       () => FixedTimeSchedule(minute: 540, weekdays: {}),

@@ -15,7 +15,7 @@ class Reminder {
   final bool vibrate;
   Reminder({
     required this.id,
-    required String title,
+    required this.title,
     this.message = '',
     this.iconKey,
     this.enabled = true,
@@ -23,7 +23,7 @@ class Reminder {
     required this.schedule,
     this.sound = const DefaultSound(),
     this.vibrate = true,
-  }) : title = title.trim() {
-    if (this.title.isEmpty) throw ArgumentError.value(title, 'title');
+  }) {
+    if (title.trim().isEmpty) throw ArgumentError.value(title, 'title');
   }
 }

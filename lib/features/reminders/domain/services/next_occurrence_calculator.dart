@@ -10,9 +10,16 @@ class NextOccurrenceCalculator {
   const NextOccurrenceCalculator({this.location, this.clock = const Clock()});
 
   void validateForSave(Reminder reminder, {DateTime? after}) {
-    if (reminder.enabled &&
-        reminder.schedule is OneTimeSchedule &&
-        next(reminder, after ?? clock.now()) == null) {
+    final schedule = reminder.schedule;
+    if (schedule is! OneTimeSchedule) return;
+    if (reminder.oneTimeStatus != OneTimeStatus.scheduled) {
+      if (reminder.enabled) {
+        throw ArgumentError('Choose a future one-time reminder.');
+      }
+      return;
+    }
+    final due = _resolve(schedule.date, schedule.minute, location ?? tz.local);
+    if (due == null || !due.isAfter(after ?? clock.now())) {
       throw ArgumentError('Choose a future one-time reminder.');
     }
   }
