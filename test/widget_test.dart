@@ -1,30 +1,55 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:remindme_app/features/home/presentation/screens/home_screen.dart';
+import 'package:remindme_app/features/reminders/reminder_repository.dart';
+import 'package:remindme_app/features/notifications/domain/entities/local_notification.dart';
+import 'package:remindme_app/features/notifications/domain/repositories/local_notification_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:remindme_app/main.dart';
+class StubNotifications implements LocalNotificationRepository {
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> requestPermission() async => true;
+  @override
+  Future<void> scheduleNotification(LocalNotification notification) async {}
+  @override
+  Future<void> cancelNotification(int id) async {}
+  @override
+  Future<void> cancelAllNotifications() async {}
+  @override
+  Future<List<int>> getPendingNotificationIds() async => [];
+  @override
+  Future<void> showNotification(LocalNotification notification) async {}
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('a reminder can be added and removed', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final repository = ReminderRepository(prefs, StubNotifications());
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(repository: repository)),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.byKey(const Key('add_reminder')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('reminder_title')), 'Buy milk');
+    await tester.tap(find.byKey(const Key('save_reminder')));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Buy milk'), findsOneWidget);
+    await tester.tap(find.text('Buy milk'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('reminder_title')), 'Buy bread');
+    await tester.tap(find.byKey(const Key('save_reminder')));
+    await tester.pumpAndSettle();
+    expect(find.text('Buy bread'), findsOneWidget);
+    expect(find.text('Buy milk'), findsNothing);
+    await tester.tap(find.byKey(const Key('delete_reminder')));
+    await tester.pumpAndSettle();
+    expect(find.text('Buy bread'), findsNothing);
   });
 }

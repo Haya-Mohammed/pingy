@@ -1,0 +1,14 @@
+{
+      "app_name": "Remind Me",
+      "settings": "Settings",
+      "retry": "Retry",
+      "error_message": "Something went wrong. Please try again.",
+      "loading": "Loading...",
+      "pageNotFound": "Page not found",
+      "minLength": "Must be at least {count} characters.",
+      "@minLength": {
+        "placeholders": {"count": {"type": "int"}}
+      },
+      "firstNameRequired": "First name is required.",
+      "firstNameMinLength": "First name must be at least 2 characters."
+}

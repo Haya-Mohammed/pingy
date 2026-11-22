@@ -1,0 +1,14 @@
+{
+      "app_name": "ذكرني",
+      "settings": "الإعدادات",
+      "retry": "أعد المحاولة",
+      "error_message": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+      "loading": "جار التحميل...",
+      "pageNotFound": " الصفحة غير موجودة",
+      "minLength": "يجب أن يتكون من {count} أحرف على الأقل.",
+      "@minLength": {
+        "placeholders": {"count": {"type": "int"}}
+      },
+      "firstNameRequired": "الاسم الأول مطلوب.",
+      "firstNameMinLength": "يجب أن يتكون الاسم الأول من حرفين على الأقل."
+}
