@@ -1,0 +1,86 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../domain/entities/reminder.dart';
+import '../../domain/repositories/reminder_repository.dart';
+import '../../domain/usecases/delete_reminder.dart';
+import '../../domain/usecases/save_reminder.dart';
+import '../../domain/usecases/set_reminder_enabled.dart';
+import 'reminders_state.dart';
+
+class RemindersCubit extends Cubit<RemindersState> {
+  RemindersCubit(this._repository, this._save, this._delete, this._setEnabled)
+    : super(RemindersState());
+
+  final ReminderRepository _repository;
+  final SaveReminder _save;
+  final DeleteReminder _delete;
+  final SetReminderEnabled _setEnabled;
+  Future<void> _pending = Future.value();
+
+  Future<bool> load() => _enqueue(() async {
+    _emit(RemindersState(items: state.items, isLoading: true));
+    try {
+      _emit(RemindersState(items: await _repository.getAll()));
+      return true;
+    } catch (error) {
+      _emit(RemindersState(items: state.items, persistenceError: error));
+      return false;
+    }
+  });
+
+  Future<bool> save(Reminder reminder) =>
+      _enqueue(() => _mutate(_upsert(reminder), () => _save(reminder)));
+
+  Future<bool> delete(int id) => _enqueue(
+    () =>
+        _mutate(state.items.where((item) => item.id != id), () => _delete(id)),
+  );
+
+  Future<bool> setEnabled(int id, bool enabled) => _enqueue(() async {
+    final index = state.items.indexWhere((item) => item.id == id);
+    if (index < 0) return false;
+    final original = state.items[index];
+    if (original.enabled == enabled) return true;
+    final updated = _setEnabled.update(original, enabled);
+    final items = state.items.toList()..[index] = updated;
+    return _mutate(items, () => _setEnabled(updated));
+  });
+
+  List<Reminder> _upsert(Reminder reminder) {
+    final items = state.items.toList();
+    final index = items.indexWhere((item) => item.id == reminder.id);
+    if (index < 0) {
+      items.add(reminder);
+    } else {
+      items[index] = reminder;
+    }
+    return items;
+  }
+
+  Future<bool> _mutate(
+    Iterable<Reminder> items,
+    Future<void> Function() persist,
+  ) async {
+    final previous = state.items;
+    _emit(RemindersState(items: items));
+    try {
+      await persist();
+      return true;
+    } catch (error) {
+      _emit(RemindersState(items: previous, persistenceError: error));
+      return false;
+    }
+  }
+
+  // A failed optimistic write must restore its snapshot before the next
+  // command reads the list.
+  Future<bool> _enqueue(Future<bool> Function() action) {
+    final result = _pending.then((_) async => !isClosed && await action());
+    _pending = result.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return result;
+  }
+
+  void _emit(RemindersState next) {
+    if (!isClosed) emit(next);
+  }
+}

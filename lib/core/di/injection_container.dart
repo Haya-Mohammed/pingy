@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/notifications/injections.dart';
 import '../../features/notifications/domain/repositories/local_notification_repository.dart';
+import '../../features/reminders/injections.dart';
 import '../../features/reminders/reminder_repository.dart';
 
 final sl = GetIt.instance;
@@ -32,6 +33,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<ReminderRepository>(
     () => ReminderRepository(sl(), sl()),
   );
+  registerReminderDependencies(sl);
   initHomeFeature(sl);
 }
 
