@@ -1,17 +1,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/reminder.dart';
-import '../../domain/repositories/reminder_repository.dart';
 import '../../domain/usecases/delete_reminder.dart';
+import '../../domain/usecases/load_reminders.dart';
 import '../../domain/usecases/save_reminder.dart';
 import '../../domain/usecases/set_reminder_enabled.dart';
 import 'reminders_state.dart';
 
 class RemindersCubit extends Cubit<RemindersState> {
-  RemindersCubit(this._repository, this._save, this._delete, this._setEnabled)
+  RemindersCubit(this._load, this._save, this._delete, this._setEnabled)
     : super(RemindersState());
 
-  final ReminderRepository _repository;
+  final LoadReminders _load;
   final SaveReminder _save;
   final DeleteReminder _delete;
   final SetReminderEnabled _setEnabled;
@@ -20,7 +20,7 @@ class RemindersCubit extends Cubit<RemindersState> {
   Future<bool> load() => _enqueue(() async {
     _emit(RemindersState(items: state.items, isLoading: true));
     try {
-      _emit(RemindersState(items: await _repository.getAll()));
+      _emit(RemindersState(items: await _load()));
       return true;
     } catch (error) {
       _emit(RemindersState(items: state.items, persistenceError: error));

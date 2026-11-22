@@ -9,6 +9,7 @@ import 'package:remindme_app/features/reminders/domain/entities/reminder_sound.d
 import 'package:remindme_app/features/reminders/domain/repositories/reminder_repository.dart';
 import 'package:remindme_app/features/reminders/domain/services/next_occurrence_calculator.dart';
 import 'package:remindme_app/features/reminders/domain/usecases/delete_reminder.dart';
+import 'package:remindme_app/features/reminders/domain/usecases/load_reminders.dart';
 import 'package:remindme_app/features/reminders/domain/usecases/save_reminder.dart';
 import 'package:remindme_app/features/reminders/domain/usecases/set_reminder_enabled.dart';
 import 'package:remindme_app/features/reminders/injections.dart';
@@ -28,7 +29,7 @@ void main() {
     repository = _Repository();
     final save = SaveReminder(repository, _calculator);
     cubit = RemindersCubit(
-      repository,
+      LoadReminders(repository),
       save,
       DeleteReminder(repository),
       SetReminderEnabled(repository, _calculator),
@@ -185,10 +186,11 @@ void main() {
       addTearDown(secondForm.close);
       expect(secondForm.state.title, isEmpty);
       dependencies.registerSingleton<ReminderRepository>(repository);
-      expect(
-        dependencies<RemindersCubit>(),
-        same(dependencies<RemindersCubit>()),
-      );
+      repository.items[1] = _reminder('Walk');
+      final sharedCubit = dependencies<RemindersCubit>();
+      expect(dependencies<RemindersCubit>(), same(sharedCubit));
+      expect(await sharedCubit.load(), isTrue);
+      expect(sharedCubit.state.items.single.title, 'Walk');
     },
   );
 }
