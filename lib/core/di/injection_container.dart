@@ -35,6 +35,7 @@ Future<void> initDependencies() async {
   );
   registerReminderDependencies(sl);
   initHomeFeature(sl);
+  startReminderReconciliation(sl);
 }
 
 Future<void> _initStorage() async {

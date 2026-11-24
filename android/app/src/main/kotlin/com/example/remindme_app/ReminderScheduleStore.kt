@@ -94,6 +94,17 @@ internal class ReminderScheduleStore(
     @Suppress("UNCHECKED_CAST")
     private fun entries() = read(journal) as List<Map<String, Any?>>? ?: emptyList()
 
+    fun hasDelivery(eventId: String) = synchronized(lock) { entries().any { it["eventId"] == eventId } }
+
+    private fun completedRule(entry: Map<String, Any?>): String? {
+        (entry["oneTimeKey"] as? String)?.let { return it }
+        if (entry["kind"] != "regular" || entry["result"] !in listOf("fired", "missed")) return null
+        val date = entry["oneTimeDate"] as? String ?: return null
+        return "${entry["reminderId"]}:$date:${entry["oneTimeMinute"]}"
+    }
+
+    fun consumedOneTimes() = synchronized(lock) { entries().mapNotNull(::completedRule).toSet() }
+
     fun appendDelivery(entry: Map<String, Any?>) = synchronized(lock) {
         val occurrence = entry["occurrenceId"]
         require(occurrence is String && occurrence.isNotBlank())
@@ -116,8 +127,11 @@ internal class ReminderScheduleStore(
             if (pending.any { it["eventId"] in acknowledged }) {
                 // Retain only the stable ID once Hive has committed the event.
                 write(journal, current.map { entry ->
-                    if (entry["eventId"] in acknowledged) mapOf("eventId" to entry["eventId"])
-                    else entry
+                    if (entry["eventId"] !in acknowledged) entry
+                    else buildMap {
+                        put("eventId", entry["eventId"])
+                        completedRule(entry)?.let { put("oneTimeKey", it) }
+                    }
                 })
             } else if (journal.exists()) {
                 syncDirectory(directory)

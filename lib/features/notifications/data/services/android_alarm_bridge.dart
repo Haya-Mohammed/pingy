@@ -9,6 +9,11 @@ class AndroidAlarmBridge {
   static const _channel = MethodChannel('remindme/reminder_scheduler');
   const AndroidAlarmBridge();
 
+  Future<int> snapshotRevision() async =>
+      (await _channel.invokeMethod<int>('snapshotRevision'))!;
+  Future<String> reconcileAlarms() async =>
+      (await _channel.invokeMethod<String>('reconcileAlarms'))!;
+
   Future<int> replaceSnapshot({
     required int revision,
     required Iterable<Reminder> reminders,

@@ -14,7 +14,11 @@ class MainActivity : FlutterActivity() {
         ).setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
-                    "replaceSnapshot" -> result.success(store.replaceSnapshot(requireNotNull(call.arguments as? Map<*, *>)))
+                    "snapshotRevision" -> result.success(store.readSnapshot()?.get("revision") ?: 0)
+                    "reconcileAlarms" -> result.success(ReminderAlarms(applicationContext).reconcile())
+                    "replaceSnapshot" -> synchronized(ReminderAlarms.lock) {
+                        result.success(store.replaceSnapshot(requireNotNull(call.arguments as? Map<*, *>)))
+                    }
                     "drainDeliveryJournal" -> {
                         val ids = call.argument<List<*>>("acknowledgedEventIds").orEmpty()
                         result.success(store.drainDeliveryJournal(ids.map { requireNotNull(it as? String) }))

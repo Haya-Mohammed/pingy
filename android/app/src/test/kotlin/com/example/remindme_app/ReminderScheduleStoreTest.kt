@@ -68,6 +68,16 @@ class ReminderScheduleStoreTest {
         assertTrue(synced)
     }
 
+    @Test fun blockedOneTimeStaysConsumedAcrossZoneChangesAndJournalAcknowledgement() {
+        val entry = mapOf("occurrenceId" to "8:100:regular", "kind" to "regular",
+            "result" to "missed", "reminderId" to 8L, "oneTimeDate" to "2026-11-24",
+            "oneTimeMinute" to 540)
+        store().appendDelivery(entry)
+        assertTrue(store().consumedOneTimes().contains("8:2026-11-24:540"))
+        store().drainDeliveryJournal(listOf("8:100:regular:missed"))
+        assertTrue(store().consumedOneTimes().contains("8:2026-11-24:540"))
+    }
+
     @Test fun journalRetriesSyncPreviouslyRenamedState() {
         val event = mapOf("occurrenceId" to "1:100:regular", "result" to "snoozed")
         val failed = store { throw IOException("directory sync failed") }

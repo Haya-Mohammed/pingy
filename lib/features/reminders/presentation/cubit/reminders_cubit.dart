@@ -5,22 +5,29 @@ import '../../domain/usecases/delete_reminder.dart';
 import '../../domain/usecases/load_reminders.dart';
 import '../../domain/usecases/save_reminder.dart';
 import '../../domain/usecases/set_reminder_enabled.dart';
+import '../../../notifications/data/services/reminder_scheduler.dart';
 import 'reminders_state.dart';
 
 class RemindersCubit extends Cubit<RemindersState> {
-  RemindersCubit(this._load, this._save, this._delete, this._setEnabled)
-    : super(RemindersState());
+  RemindersCubit(
+    this._load,
+    this._save,
+    this._delete,
+    this._setEnabled, {
+    this.reconcile,
+  }) : super(RemindersState());
 
   final LoadReminders _load;
   final SaveReminder _save;
   final DeleteReminder _delete;
   final SetReminderEnabled _setEnabled;
+  final Future<ScheduleStatus> Function(List<Reminder>)? reconcile;
   Future<void> _pending = Future.value();
 
   Future<bool> load() => _enqueue(() async {
     _emit(RemindersState(items: state.items, isLoading: true));
     try {
-      _emit(RemindersState(items: await _load()));
+      await _refresh(await _load());
       return true;
     } catch (error) {
       _emit(RemindersState(items: state.items, persistenceError: error));
@@ -65,10 +72,30 @@ class RemindersCubit extends Cubit<RemindersState> {
     _emit(RemindersState(items: items));
     try {
       await persist();
+      await _refresh(items.toList());
       return true;
     } catch (error) {
       _emit(RemindersState(items: previous, persistenceError: error));
       return false;
+    }
+  }
+
+  Future<void> _refresh(List<Reminder> items) async {
+    final operation = reconcile;
+    if (operation == null) {
+      _emit(RemindersState(items: items));
+      return;
+    }
+    try {
+      final status = await operation(items);
+      _emit(
+        RemindersState(
+          items: await _load(),
+          schedulingError: status == ScheduleStatus.scheduled ? null : status,
+        ),
+      );
+    } catch (error) {
+      _emit(RemindersState(items: items, schedulingError: error));
     }
   }
 
