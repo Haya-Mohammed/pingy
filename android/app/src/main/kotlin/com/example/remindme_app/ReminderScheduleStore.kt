@@ -1,12 +1,21 @@
 package com.example.remindme_app
 
+import android.system.Os
+import android.system.OsConstants
 import io.flutter.plugin.common.StandardMessageCodec
 import java.io.File
-import android.system.Os
 import java.nio.ByteBuffer
 
 internal class ReminderScheduleStore(
-    directory: File,
+    private val directory: File,
+    private val syncDirectory: (File) -> Unit = { parent ->
+        val fd = Os.open(parent.path, OsConstants.O_RDONLY, 0)
+        try {
+            Os.fsync(fd)
+        } finally {
+            Os.close(fd)
+        }
+    },
     private val replaceFile: (File, File) -> Unit = { source, target -> Os.rename(source.path, target.path) }
 ) {
     private val snapshot = File(directory, "reminder-rules-v1")
@@ -35,6 +44,7 @@ internal class ReminderScheduleStore(
             }
             // Android's same-directory rename atomically replaces the old file.
             replaceFile(temporary, file)
+            syncDirectory(directory)
         } finally {
             temporary.delete()
         }
@@ -49,7 +59,11 @@ internal class ReminderScheduleStore(
         val previous = readSnapshot()
         if (previous != null) {
             val accepted = integer(previous["revision"])
-            if (revision == accepted && previous == value) return@synchronized revision
+            if (revision == accepted && previous == value) {
+                // Rename may have succeeded on a previous attempt whose directory sync failed.
+                syncDirectory(directory)
+                return@synchronized revision
+            }
             require(revision > accepted) { "Stale or conflicting snapshot revision" }
         }
         require(integer(value["snoozeMinutes"]) > 0)
@@ -89,6 +103,8 @@ internal class ReminderScheduleStore(
         val current = entries()
         if (current.none { it["eventId"] == eventId }) {
             write(journal, current + (entry + ("eventId" to eventId)))
+        } else {
+            syncDirectory(directory)
         }
     }
 
@@ -96,8 +112,16 @@ internal class ReminderScheduleStore(
         synchronized(lock) {
             val current = entries()
             val acknowledged = acknowledgedEventIds.toSet()
-            val remaining = current.filterNot { it["eventId"] in acknowledged }
-            if (remaining.size != current.size) write(journal, remaining)
-            remaining
+            val pending = current.filter { it.containsKey("result") }
+            if (pending.any { it["eventId"] in acknowledged }) {
+                // Retain only the stable ID once Hive has committed the event.
+                write(journal, current.map { entry ->
+                    if (entry["eventId"] in acknowledged) mapOf("eventId" to entry["eventId"])
+                    else entry
+                })
+            } else if (journal.exists()) {
+                syncDirectory(directory)
+            }
+            pending.filterNot { it["eventId"] in acknowledged }
         }
 }
