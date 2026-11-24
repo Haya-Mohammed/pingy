@@ -90,6 +90,22 @@ class ReminderAlarmReceiverTest {
         assertFalse(backend.alarms.containsKey(8L))
     }
 
+    @Test fun deletedReminderCannotConsumeAnotherQueuedOccurrenceAtTheSameTime() {
+        val current = snapshot(2)
+        val survivor = (current["reminders"] as List<*>).single() as Map<*, *>
+        val deleted = survivor + ("id" to 9)
+        receiver().replaceSnapshot(snapshot(1) + ("reminders" to listOf(deleted, survivor)))
+        receiver().reconcile()
+        receiver().replaceSnapshot(current)
+        now = due
+        receiver().deliver(9, due, 1, false)
+        receiver().deliver(8, due, 1, false)
+        assertEquals(1, backend.posts)
+        assertEquals(due + 86_400_000 to 2L, backend.alarms[8L])
+        assertFalse(backend.alarms.containsKey(9L))
+        assertEquals(8L, store().drainDeliveryJournal().single()["reminderId"])
+    }
+
     private class FakeBackend : AlarmBackend {
         var recoveryArmed = false
         var allowed = true

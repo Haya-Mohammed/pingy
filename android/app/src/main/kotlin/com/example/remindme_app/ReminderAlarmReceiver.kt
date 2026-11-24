@@ -75,10 +75,15 @@ internal class ReminderAlarms(
             backend.setRecovery(false)
             return@synchronized "scheduled"
         }
-        val revision = integer(snapshot["revision"])
+        reconcileRows(integer(snapshot["revision"]), rows(snapshot), slots.keys())
+        val status = backend.status()
+        backend.setRecovery(false)
+        status
+    }
+
+    private fun reconcileRows(revision: Long, rows: List<Map<*, *>>, slotKeys: Collection<String>) {
         val now = clock()
         val zone = currentZone()
-        val rows = rows(snapshot)
         val consumed = store.consumedOneTimes()
         val activeRows = rows.filterNot { row ->
             val schedule = row["schedule"] as Map<*, *>
@@ -87,7 +92,7 @@ internal class ReminderAlarms(
         }
         val desired = AlarmPlanner.future(activeRows, now, zone)
         val byId = rows.associateBy { integer(it["id"]) }
-        for (key in slots.keys().filter { it.startsWith("snooze:") }) {
+        for (key in slotKeys.filter { it.startsWith("snooze:") }) {
             val id = key.substringAfter(':').toLong()
             val due = slots.read(key) as Long
             val owner = (slots.read("owner:$id") as? String)?.let {
@@ -99,7 +104,7 @@ internal class ReminderAlarms(
                 backend.install(id, due, revision, snooze = true)
             } else cancelSnooze(id)
         }
-        val previous = slots.keys().filter { it.startsWith("due:") }.map { it.substringAfter(':').toLong() }.toSet()
+        val previous = slotKeys.filter { it.startsWith("due:") }.map { it.substringAfter(':').toLong() }.toSet()
         for (id in AlarmPlanner.obsolete(previous, desired)) {
             backend.cancel(id)
             slots.update(mapOf("due:$id" to null))
@@ -117,9 +122,6 @@ internal class ReminderAlarms(
                 }
             }
         }
-        val status = backend.status()
-        backend.setRecovery(false)
-        status
     }
 
     fun deliver(id: Long, due: Long, revision: Long, snooze: Boolean) = synchronized(lock) {
@@ -132,7 +134,8 @@ internal class ReminderAlarms(
             // An older alarm may still represent the current rule at this instant.
             if (snooze || row == null ||
                 NativeNextOccurrence.next(NativeRule.parse(row), due - 1, currentZone()) != due) {
-                reconcile()
+                val ownSlots = listOf("due:$id", "snooze:$id").filter { slots.read(it) != null }
+                reconcileRows(accepted, listOfNotNull(row), ownSlots)
                 return@synchronized
             }
         }
