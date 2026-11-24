@@ -87,13 +87,14 @@ void main() {
   );
 
   test(
-    'failed snapshot is retryable after an acknowledged one-time delivery',
+    'a paused one-time delivery is persisted before ack and snapshot retry',
     () async {
       final repo = MemoryRepository();
       final day = DateTime(2026, 11, 23);
       repo.rows[8] = Reminder(
         id: 8,
         title: 'Walk',
+        enabled: false,
         schedule: OneTimeSchedule(day, minute: 540),
       );
       var acknowledged = false;

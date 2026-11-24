@@ -26,7 +26,6 @@ class ReminderScheduler {
             final rule = item?.schedule;
             final outcome = event['result'];
             if (item == null ||
-                !item.enabled ||
                 rule is! OneTimeSchedule ||
                 event['kind'] != 'regular' ||
                 (outcome != 'missed' && outcome != 'fired') ||

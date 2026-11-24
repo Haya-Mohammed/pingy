@@ -16,9 +16,9 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "snapshotRevision" -> result.success(store.readSnapshot()?.get("revision") ?: 0)
                     "reconcileAlarms" -> result.success(ReminderAlarms(applicationContext).reconcile())
-                    "replaceSnapshot" -> synchronized(ReminderAlarms.lock) {
-                        result.success(store.replaceSnapshot(requireNotNull(call.arguments as? Map<*, *>)))
-                    }
+                    "replaceSnapshot" -> result.success(
+                        ReminderAlarms(applicationContext).replaceSnapshot(requireNotNull(call.arguments as? Map<*, *>))
+                    )
                     "drainDeliveryJournal" -> {
                         val ids = call.argument<List<*>>("acknowledgedEventIds").orEmpty()
                         result.success(store.drainDeliveryJournal(ids.map { requireNotNull(it as? String) }))
