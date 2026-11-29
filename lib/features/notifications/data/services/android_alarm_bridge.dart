@@ -35,6 +35,7 @@ class AndroidAlarmBridge {
         },
       },
       'snoozeMinutes': settings.snoozeMinutes,
+      'showOnLockScreen': settings.showOnLockScreen,
     });
     if (accepted != revision) {
       throw StateError(

@@ -5,6 +5,7 @@ import 'package:hive/hive.dart';
 import '../../domain/entities/reminder.dart';
 import '../../domain/entities/reminder_schedule.dart';
 import '../../domain/entities/reminder_sound.dart';
+import '../../domain/entities/reminder_weekdays.dart';
 
 part 'reminder_model.g.dart';
 
@@ -15,8 +16,7 @@ class ReminderModel {
   final String payload;
   ReminderModel(this.payload);
 
-  factory ReminderModel.fromJson(Map<String, dynamic> json) =>
-      ReminderModel(jsonEncode(json));
+  factory ReminderModel.fromJson(Map<String, dynamic> json) => ReminderModel(jsonEncode(json));
   Map<String, dynamic> toJson() => jsonDecode(payload) as Map<String, dynamic>;
   int get id => toJson()['id'] as int;
 
@@ -43,10 +43,7 @@ class ReminderModel {
             'date': schedule.date.toIso8601String(),
             'minute': schedule.minute,
           },
-          FixedTimeSchedule() => {
-            'type': 'fixedTime',
-            'minute': schedule.minute,
-          },
+          FixedTimeSchedule() => {'type': 'fixedTime', 'minute': schedule.minute},
           IntervalSchedule() => {
             'type': 'interval',
             'startMinute': schedule.startMinute,
@@ -67,7 +64,8 @@ class ReminderModel {
     final row = toJson();
     final schedule = row['schedule'] as Map<String, dynamic>;
     final sound = row['sound'] as Map<String, dynamic>;
-    Set<int> weekdays() => (schedule['weekdays'] as List).cast<int>().toSet();
+    Set<int> weekdays() =>
+        (schedule['weekdays'] as List?)?.cast<int>().toSet() ?? ReminderWeekdays.all;
     DateTime? date(String key) =>
         schedule[key] == null ? null : DateTime.parse(schedule[key] as String);
     return Reminder(
@@ -94,10 +92,7 @@ class ReminderModel {
           startDate: date('startDate'),
           endDate: date('endDate'),
         ),
-        _ => throw FormatException(
-          'Unknown reminder schedule',
-          schedule['type'],
-        ),
+        _ => throw FormatException('Unknown reminder schedule', schedule['type']),
       },
       sound: switch (sound['type']) {
         'default' => const DefaultSound(),

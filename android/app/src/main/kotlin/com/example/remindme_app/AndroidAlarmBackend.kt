@@ -99,6 +99,8 @@ internal class AndroidAlarmBackend(private val context: Context) : AlarmBackend 
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(row["title"] as String).setContentText(row["message"] as String)
+            .setVisibility(if (row["showOnLockScreen"] == false)
+                NotificationCompat.VISIBILITY_SECRET else NotificationCompat.VISIBILITY_PUBLIC)
             .setAutoCancel(true).build()
         return try {
             notifications.notify("reminder", code(id), notification)

@@ -1,0 +1,44 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:remindme_app/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'week and clock preferences have defaults and survive a restart',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final settings = SettingsCubit(prefs);
+      expect(settings.state.workdays, {1, 2, 3, 4, 6, 7});
+      expect(settings.state.firstDayOfWeek, 1);
+      expect(settings.state.use24HourFormat, false);
+      expect(settings.state.showOnLockScreen, true);
+
+      await settings.setWorkdays({1, 2, 3, 4, 5});
+      await settings.setFirstDayOfWeek(7);
+      await settings.setUse24HourFormat(true);
+      await settings.setShowOnLockScreen(false);
+
+      final restored = SettingsCubit(prefs);
+      expect(restored.state.workdays, {1, 2, 3, 4, 5});
+      expect(restored.state.firstDayOfWeek, 7);
+      expect(restored.state.use24HourFormat, true);
+      expect(restored.state.showOnLockScreen, false);
+      await settings.close();
+      await restored.close();
+    },
+  );
+
+  test('invalid saved weekdays fall back to defaults', () async {
+    SharedPreferences.setMockInitialValues({
+      'settings_workdays': <String>['0', '8'],
+      'settings_first_day_of_week': 8,
+    });
+    final settings = SettingsCubit(await SharedPreferences.getInstance());
+    expect(settings.state.workdays, {1, 2, 3, 4, 6, 7});
+    expect(settings.state.firstDayOfWeek, 1);
+    await settings.close();
+  });
+}

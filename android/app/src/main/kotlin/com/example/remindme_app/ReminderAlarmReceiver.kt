@@ -143,7 +143,7 @@ internal class ReminderAlarms(
         val kind = if (snooze) "snooze" else "regular"
         val occurrence = "$id:$due:$kind"
         if (!store.hasDelivery("$occurrence:fired") && !store.hasDelivery("$occurrence:missed")) {
-            val posted = backend.post(id, row)
+            val posted = backend.post(id, row + ("showOnLockScreen" to (snapshot["showOnLockScreen"] ?: true)))
             record(row, due, if (posted) "fired" else "missed", kind)
         }
         if (snooze) {

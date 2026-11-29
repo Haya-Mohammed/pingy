@@ -127,10 +127,37 @@ void main() {
       () => IntervalSchedule(
         startMinute: 540,
         endMinute: 600,
-        intervalMinutes: 14,
+        intervalMinutes: 13,
         weekdays: {1},
       ),
       throwsArgumentError,
+    );
+    expect(
+      () => IntervalSchedule(
+        startMinute: 540,
+        endMinute: 600,
+        intervalMinutes: 1441,
+        weekdays: {1},
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      IntervalSchedule(
+        startMinute: 540,
+        endMinute: 600,
+        intervalMinutes: 14,
+        weekdays: {1},
+      ).intervalMinutes,
+      14,
+    );
+    expect(
+      IntervalSchedule(
+        startMinute: 540,
+        endMinute: 600,
+        intervalMinutes: 1440,
+        weekdays: {1},
+      ).intervalMinutes,
+      1440,
     );
     final expired = OneTimeSchedule(monday, minute: 0);
     expect(

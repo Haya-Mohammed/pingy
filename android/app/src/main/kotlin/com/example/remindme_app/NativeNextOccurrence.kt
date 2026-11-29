@@ -41,7 +41,7 @@ internal data class NativeRule(
             val first = minute("startMinute")
             val last = minute("endMinute")
             val step = integer(schedule["intervalMinutes"])
-            require(step >= 15)
+            require(step in 14..1440)
             return NativeRule(enabled, first, if (last < first) last + 1440 else last, step, days, start, end)
         }
     }

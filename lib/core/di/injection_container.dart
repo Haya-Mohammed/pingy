@@ -19,6 +19,8 @@ import '../../features/notifications/injections.dart';
 import '../../features/notifications/domain/repositories/local_notification_repository.dart';
 import '../../features/reminders/injections.dart';
 import '../../features/reminders/reminder_repository.dart';
+import '../../features/settings/presentation/cubit/settings_cubit.dart';
+import '../../features/reminders/presentation/cubit/reminders_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -34,6 +36,10 @@ Future<void> initDependencies() async {
     () => ReminderRepository(sl(), sl()),
   );
   registerReminderDependencies(sl);
+  sl.registerLazySingleton<SettingsCubit>(
+    () => SettingsCubit(sl(), reschedule: () => sl<RemindersCubit>().load()),
+    dispose: (cubit) => cubit.close(),
+  );
   initHomeFeature(sl);
   startReminderReconciliation(sl);
 }

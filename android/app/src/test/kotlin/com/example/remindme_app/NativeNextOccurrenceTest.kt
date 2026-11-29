@@ -16,6 +16,21 @@ class NativeNextOccurrenceTest {
     private val interval = mapOf("type" to "interval", "weekdays" to listOf(1),
         "startMinute" to 540, "endMinute" to 1020, "intervalMinutes" to 30)
 
+    @Test fun intervalAcceptsOnlyFourteenMinutesThroughOneDay() {
+        for (minutes in listOf(14, 1440)) {
+            assertEquals(minutes.toLong(), NativeRule.parse(mapOf(
+                "enabled" to true, "oneTimeStatus" to "scheduled",
+                "schedule" to (interval + ("intervalMinutes" to minutes))
+            )).step)
+        }
+        for (minutes in listOf(13, 1441)) {
+            assertThrows(IllegalArgumentException::class.java) {
+                NativeRule.parse(mapOf("enabled" to true, "oneTimeStatus" to "scheduled",
+                    "schedule" to (interval + ("intervalMinutes" to minutes))))
+            }
+        }
+    }
+
     @Test fun intervalBoundariesAndClockJump() {
         assertEquals(millis("2026-11-23T09:00:00Z"), next(interval, monday))
         assertEquals(millis("2026-11-23T09:30:00Z"), next(interval, "2026-11-23T09:00:00Z"))

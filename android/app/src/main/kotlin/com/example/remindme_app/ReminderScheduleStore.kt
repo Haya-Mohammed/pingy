@@ -67,6 +67,7 @@ internal class ReminderScheduleStore(
             require(revision > accepted) { "Stale or conflicting snapshot revision" }
         }
         require(integer(value["snoozeMinutes"]) > 0)
+        require(value["showOnLockScreen"] == null || value["showOnLockScreen"] is Boolean)
         validateSound(value["defaultSound"])
         val ids = mutableSetOf<Long>()
         for (row in requireNotNull(value["reminders"] as? List<*>)) {

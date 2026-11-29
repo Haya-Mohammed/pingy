@@ -49,6 +49,9 @@ final class FixedTimeSchedule extends RecurringSchedule {
 }
 
 final class IntervalSchedule extends RecurringSchedule {
+  static const int wholeDayStartMinute = 0;
+  static const int wholeDayEndMinute = 1439;
+
   final int startMinute;
   final int endMinute;
   final int intervalMinutes;
@@ -61,7 +64,7 @@ final class IntervalSchedule extends RecurringSchedule {
     super.endDate,
   }) : startMinute = _minute(startMinute),
        endMinute = _minute(endMinute) {
-    if (intervalMinutes < 15) {
+    if (intervalMinutes < 14 || intervalMinutes > 1440) {
       throw ArgumentError.value(intervalMinutes, 'intervalMinutes');
     }
   }

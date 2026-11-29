@@ -13,6 +13,7 @@ class Reminder {
   final ReminderSchedule schedule;
   final ReminderSound sound;
   final bool vibrate;
+
   Reminder({
     required this.id,
     required this.title,

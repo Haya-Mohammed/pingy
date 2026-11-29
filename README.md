@@ -1,17 +1,23 @@
-# remindme_app
+# Remind Me
 
-A new Flutter project.
+A Flutter reminder app for Android, iOS, Windows, and web.
 
-## Getting Started
+## Run
 
-This project is a starting point for a Flutter application.
+From the project directory, install dependencies with `flutter pub get`, then run:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter run -d windows
+flutter run -d chrome
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Build distributable output with `flutter build windows` or `flutter build web`.
+The web files are written to `build/web`; serve that directory over HTTP(S).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Reminders and preferences are stored locally on each device or browser. Android
+uses native alarms. Browsers do not support delivery of scheduled local
+notifications, so the web version stores and displays reminders without
+background alarms. Windows also stores and displays reminders, but the current
+Windows runner does not schedule background alarms. Its notification plugin
+requires an installed package identity for reliable cancellation of previously
+shown notifications; this runner is an unpackaged executable.

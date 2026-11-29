@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:hive/hive.dart';
+import 'package:remindme_app/core/services/storage/storage_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../domain/entities/reminder.dart';
@@ -30,11 +31,11 @@ Future<void> migrateLegacyReminders(
   ReminderLocalDataSource source,
   DateTime now,
 ) async {
-  const marker = 'reminders_schema_v2_complete';
+  const marker = StorageKeys.remindersMigrationComplete;
   const legacyOrigin = 'importedFromRemindersV1';
   await preferences.reload();
   if (preferences.getBool(marker) == true) return;
-  final raw = preferences.getString('reminders_v1');
+  final raw = preferences.getString(StorageKeys.legacyReminders);
   final rows = raw == null ? <dynamic>[] : jsonDecode(raw) as List;
   final expectedIds = <int>{};
   for (final row in rows) {
@@ -55,9 +56,7 @@ Future<void> migrateLegacyReminders(
       ),
     );
     // Write ownership with the record so an interruption cannot split the two.
-    await source.put(
-      ReminderModel.fromJson({...imported.toJson(), legacyOrigin: true}),
-    );
+    await source.put(ReminderModel.fromJson({...imported.toJson(), legacyOrigin: true}));
   }
   for (final record in await source.loadAll()) {
     final fields = record.toJson();
@@ -70,8 +69,7 @@ Future<void> migrateLegacyReminders(
       .where((row) => row.toJson()[legacyOrigin] == true)
       .map((row) => row.id)
       .toList();
-  if (migratedIds.length != rows.length ||
-      !migratedIds.toSet().containsAll(expectedIds)) {
+  if (migratedIds.length != rows.length || !migratedIds.toSet().containsAll(expectedIds)) {
     throw StateError('Legacy reminder IDs failed verification.');
   }
   if (!await preferences.setBool(marker, true)) {

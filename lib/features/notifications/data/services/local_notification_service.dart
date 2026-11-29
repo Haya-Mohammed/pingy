@@ -7,6 +7,10 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 class LocalNotificationService {
+  LocalNotificationService({bool Function()? showOnLockScreen})
+    : showOnLockScreen = showOnLockScreen ?? (() => true);
+
+  final bool Function() showOnLockScreen;
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
@@ -25,6 +29,9 @@ class LocalNotificationService {
       );
 
   Future<void> initialize() async {
+    // Browsers cannot deliver scheduled notifications. Keep reminder storage
+    // available without depending on a service worker at app startup.
+    if (kIsWeb) return;
     await _initializeTimezone();
 
     const androidSettings = AndroidInitializationSettings(
@@ -40,7 +47,11 @@ class LocalNotificationService {
     const settings = InitializationSettings(
       android: androidSettings,
       iOS: darwinSettings,
-      web: WebInitializationSettings(),
+      windows: WindowsInitializationSettings(
+        appName: 'Remind Me',
+        appUserModelId: 'RemindMe.App',
+        guid: 'a349e79e-299a-4c90-8a99-e37ecef329a0',
+      ),
     );
 
     await _plugin.initialize(
@@ -76,6 +87,7 @@ class LocalNotificationService {
 
   Future<bool> requestPermission() async {
     if (kIsWeb) return false;
+    if (defaultTargetPlatform == TargetPlatform.windows) return true;
 
     final androidPlugin = _plugin
         .resolvePlatformSpecificImplementation<
@@ -103,7 +115,7 @@ class LocalNotificationService {
     required String body,
     String? payload,
   }) async {
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'general_notifications',
         'General Notifications',
@@ -111,6 +123,9 @@ class LocalNotificationService {
         importance: Importance.high,
         priority: Priority.high,
         icon: '@mipmap/ic_launcher',
+        visibility: showOnLockScreen()
+            ? NotificationVisibility.public
+            : NotificationVisibility.secret,
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,
@@ -141,13 +156,16 @@ class LocalNotificationService {
       throw ArgumentError('scheduledDate must be in the future.');
     }
 
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'general_notifications',
         'General Notifications',
         channelDescription: 'General application notifications',
         importance: Importance.high,
         priority: Priority.high,
+        visibility: showOnLockScreen()
+            ? NotificationVisibility.public
+            : NotificationVisibility.secret,
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,
@@ -168,14 +186,17 @@ class LocalNotificationService {
   }
 
   Future<void> cancelNotification(int id) {
+    if (kIsWeb) return Future.value();
     return _plugin.cancel(id: id);
   }
 
   Future<void> cancelAllNotifications() {
+    if (kIsWeb) return Future.value();
     return _plugin.cancelAll();
   }
 
   Future<List<int>> getPendingNotificationIds() async {
+    if (kIsWeb) return [];
     final pending = await _plugin.pendingNotificationRequests();
     return pending.map((item) => item.id).toList();
   }

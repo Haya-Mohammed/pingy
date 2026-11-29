@@ -151,6 +151,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First name must be at least 2 characters.'**
   String get firstNameMinLength;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @weekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Workdays'**
+  String get weekdays;
+
+  /// No description provided for @weekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off'**
+  String get weekends;
+
+  /// No description provided for @noDaysSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one day.'**
+  String get noDaysSelected;
+
+  /// No description provided for @addReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get addReminder;
+
+  /// No description provided for @editReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reminder'**
+  String get editReminder;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get reminderMessage;
+
+  /// No description provided for @oneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'One time'**
+  String get oneTime;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @interval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval'**
+  String get interval;
+
+  /// No description provided for @saveReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveReminder;
+
+  /// No description provided for @titleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get titleRequired;
+
+  /// No description provided for @scheduleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a schedule.'**
+  String get scheduleRequired;
+
+  /// No description provided for @oneTimeNotFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a future time.'**
+  String get oneTimeNotFuture;
+
+  /// No description provided for @repeatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat days'**
+  String get repeatDays;
+
+  /// No description provided for @intervalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval (minutes)'**
+  String get intervalMinutes;
+
+  /// No description provided for @intervalSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested periods'**
+  String get intervalSuggestions;
+
+  /// No description provided for @customIntervalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom period (minutes)'**
+  String get customIntervalMinutes;
+
+  /// No description provided for @intervalRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'14–1440 minutes (up to 24 hours)'**
+  String get intervalRangeHint;
+
+  /// No description provided for @intervalRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a period from 14 to 1440 minutes.'**
+  String get intervalRangeError;
+
+  /// No description provided for @hourShort.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get hourShort;
+
+  /// No description provided for @minuteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minuteShort;
+
+  /// No description provided for @startTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get endTime;
+
+  /// No description provided for @vibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate'**
+  String get vibrate;
+
+  /// No description provided for @reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminders;
+
+  /// No description provided for @noReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
+  String get noReminders;
+
+  /// No description provided for @noUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming occurrence'**
+  String get noUpcoming;
+
+  /// No description provided for @deleteReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteReminder;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @reminderDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder deleted'**
+  String get reminderDeleted;
+
+  /// No description provided for @schedulingWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but alerts may not be scheduled.'**
+  String get schedulingWarning;
+
+  /// No description provided for @system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get system;
+
+  /// No description provided for @light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get light;
+
+  /// No description provided for @dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get dark;
+
+  /// No description provided for @checkingAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking alarms…'**
+  String get checkingAlarms;
+
+  /// No description provided for @alarmsWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms are working'**
+  String get alarmsWorking;
+
+  /// No description provided for @alarmsLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms may be late'**
+  String get alarmsLate;
+
+  /// No description provided for @allowExactAlarmsInSystemSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact alarms for this app in system settings.'**
+  String get allowExactAlarmsInSystemSettings;
+
+  /// No description provided for @alarmsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms are blocked'**
+  String get alarmsBlocked;
+
+  /// No description provided for @allowNotificationsAndExactAlarmsInSystemSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications and exact alarms in system settings.'**
+  String get allowNotificationsAndExactAlarmsInSystemSettings;
+
+  /// No description provided for @alarmsCouldNotBeScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms could not be scheduled'**
+  String get alarmsCouldNotBeScheduled;
+
+  /// No description provided for @openTheAppAgainToRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app again to retry.'**
+  String get openTheAppAgainToRetry;
+
+  /// No description provided for @snoozeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze for'**
+  String get snoozeFor;
+
+  /// No description provided for @min.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get min;
+
+  /// No description provided for @lockScreenNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen notifications'**
+  String get lockScreenNotifications;
+
+  /// No description provided for @showRemindersOnLockScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show reminders on the lock screen'**
+  String get showRemindersOnLockScreen;
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// No description provided for @timeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Time format'**
+  String get timeFormat;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @workdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Workdays'**
+  String get workdays;
+
+  /// No description provided for @firstDayOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of week'**
+  String get firstDayOfWeek;
+
+  /// No description provided for @hours12.
+  ///
+  /// In en, this message translates to:
+  /// **'12-hour'**
+  String get hours12;
+
+  /// No description provided for @hours24.
+  ///
+  /// In en, this message translates to:
+  /// **'24-hour'**
+  String get hours24;
 }
 
 class _AppLocalizationsDelegate

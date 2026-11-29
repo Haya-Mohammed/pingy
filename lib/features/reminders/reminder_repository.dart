@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:remindme_app/core/services/storage/storage_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../notifications/domain/entities/local_notification.dart';
@@ -9,7 +10,7 @@ import 'reminder.dart';
 class ReminderRepository {
   ReminderRepository(this._preferences, this._notifications);
 
-  static const storageKey = 'reminders_v1';
+  static const storageKey = StorageKeys.legacyReminders;
   final SharedPreferences _preferences;
   final LocalNotificationRepository _notifications;
 
@@ -17,9 +18,7 @@ class ReminderRepository {
     final raw = _preferences.getString(storageKey);
     if (raw == null) return [];
     final data = jsonDecode(raw) as List<dynamic>;
-    final reminders = data
-        .map((item) => Reminder.fromJson(item as Map<String, dynamic>))
-        .toList();
+    final reminders = data.map((item) => Reminder.fromJson(item as Map<String, dynamic>)).toList();
     reminders.sort((a, b) => a.dueAt.compareTo(b.dueAt));
     return reminders;
   }

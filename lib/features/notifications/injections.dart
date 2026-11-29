@@ -9,11 +9,16 @@ import 'domain/usecases/cancel_notification.dart';
 import 'domain/usecases/initialize_notifications.dart';
 import 'domain/usecases/schedule_notification.dart';
 import 'domain/usecases/show_notification.dart';
+import '../settings/presentation/cubit/settings_cubit.dart';
 
 final sl = GetIt.instance;
 
 void registerNotificationDependencies() {
-  sl.registerLazySingleton<LocalNotificationService>(() => LocalNotificationService());
+  sl.registerLazySingleton<LocalNotificationService>(
+    () => LocalNotificationService(
+      showOnLockScreen: () => sl<SettingsCubit>().state.showOnLockScreen,
+    ),
+  );
 
   sl.registerLazySingleton<LocalNotificationRepository>(
     () => LocalNotificationRepositoryImpl(sl()),

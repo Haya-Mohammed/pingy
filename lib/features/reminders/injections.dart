@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../notifications/data/services/android_alarm_bridge.dart';
 import '../notifications/data/services/reminder_scheduler.dart';
-import '../settings/domain/entities/app_reminder_settings.dart';
+import '../settings/presentation/cubit/settings_cubit.dart';
 
 import '../../core/services/clock.dart';
 import 'domain/entities/reminder.dart';
@@ -36,7 +36,7 @@ void registerReminderDependencies(GetIt sl) {
         reconcile: !kIsWeb && defaultTargetPlatform == TargetPlatform.android
             ? (items) => sl<ReminderScheduler>().reconcile(
                 items,
-                const AppReminderSettings(),
+                sl<SettingsCubit>().state,
               )
             : null,
       ),

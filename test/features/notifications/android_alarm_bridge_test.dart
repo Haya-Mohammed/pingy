@@ -33,7 +33,7 @@ void main() {
         await bridge.replaceSnapshot(
           revision: 5,
           reminders: [reminder],
-          settings: const AppReminderSettings(),
+          settings: const AppReminderSettings(showOnLockScreen: false),
         ),
         5,
       );
@@ -41,6 +41,7 @@ void main() {
       expect(args['schemaVersion'], 1);
       expect(args['revision'], 5);
       expect(args['snoozeMinutes'], 10);
+      expect(args['showOnLockScreen'], false);
       expect(args['defaultSound'], {'type': 'default'});
       expect(args['reminders'].single['schedule']['minute'], 540);
       expect(

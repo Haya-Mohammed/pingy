@@ -49,6 +49,14 @@ class ReminderAlarmReceiverTest {
         assertNull(slots.read("due:8"))
     }
 
+    @Test fun lockScreenPreferenceReachesPostedNotification() {
+        receiver().replaceSnapshot(snapshot(1) + ("showOnLockScreen" to false))
+        receiver().reconcile()
+        now = due
+        receiver().deliver(8, due, 1, false)
+        assertEquals(false, backend.lastPostedRow?.get("showOnLockScreen"))
+    }
+
     @Test fun oldRevisionDeliveryAfterSnapshotReplacementPostsAndInstallsItsSuccessor() {
         receiver().replaceSnapshot(snapshot(1))
         receiver().reconcile()
@@ -111,6 +119,7 @@ class ReminderAlarmReceiverTest {
         var allowed = true
         var failInstall = false
         var posts = 0
+        var lastPostedRow: Map<*, *>? = null
         val alarms = mutableMapOf<Long, Pair<Long, Long>>()
         override fun setRecovery(enabled: Boolean) { recoveryArmed = enabled }
         override fun install(id: Long, due: Long, revision: Long, snooze: Boolean) {
@@ -118,7 +127,11 @@ class ReminderAlarmReceiverTest {
             alarms[id] = due to revision
         }
         override fun cancel(id: Long, snooze: Boolean) { alarms.remove(id) }
-        override fun post(id: Long, row: Map<*, *>): Boolean { posts++; return allowed }
+        override fun post(id: Long, row: Map<*, *>): Boolean {
+            posts++
+            lastPostedRow = row
+            return allowed
+        }
         override fun status() = if (allowed) "scheduled" else "blocked"
     }
 }

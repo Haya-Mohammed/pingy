@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remindme_app/features/home/presentation/screens/home_screen.dart';
-import 'package:remindme_app/features/reminders/reminder_repository.dart';
 import 'package:remindme_app/features/notifications/domain/entities/local_notification.dart';
 import 'package:remindme_app/features/notifications/domain/repositories/local_notification_repository.dart';
+import 'package:remindme_app/features/reminders/reminder_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StubNotifications implements LocalNotificationRepository {
@@ -30,9 +30,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final repository = ReminderRepository(prefs, StubNotifications());
-    await tester.pumpWidget(
-      MaterialApp(home: HomeScreen(repository: repository)),
-    );
+    await tester.pumpWidget(MaterialApp(home: HomeScreen()));
 
     await tester.tap(find.byKey(const Key('add_reminder')));
     await tester.pumpAndSettle();
