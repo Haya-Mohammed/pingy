@@ -62,11 +62,16 @@ internal class AndroidAlarmBackend(private val context: Context) : AlarmBackend 
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
-    private fun exact() = Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms()
+    private fun exact() = NotificationReadiness.from(context).exactAlarmsAllowed
     override fun install(id: Long, due: Long, revision: Long, snooze: Boolean) {
         val alarm = pending(id, due, revision, snooze)
-        if (exact()) manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, due, alarm)
-        else manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, due, alarm)
+        if (exact()) {
+            try {
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, due, alarm)
+            } catch (_: SecurityException) {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, due, alarm)
+            }
+        } else manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, due, alarm)
     }
 
     override fun cancel(id: Long, snooze: Boolean) {
@@ -83,10 +88,9 @@ internal class AndroidAlarmBackend(private val context: Context) : AlarmBackend 
         } else manager.cancel(alarm)
     }
 
-    override fun status() = when {
-        !NotificationManagerCompat.from(context).areNotificationsEnabled() -> "blocked"
-        !exact() -> "approximate"
-        else -> "scheduled"
+    override fun status() = when (NotificationReadiness.from(context).delivery) {
+        "precise" -> "scheduled"
+        else -> NotificationReadiness.from(context).delivery
     }
 
     override fun post(id: Long, row: Map<*, *>): Boolean {

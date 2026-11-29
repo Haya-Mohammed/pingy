@@ -1,5 +1,7 @@
 package com.example.remindme_app
 
+import android.content.Intent
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -15,6 +17,13 @@ class MainActivity : FlutterActivity() {
             try {
                 when (call.method) {
                     "snapshotRevision" -> result.success(store.readSnapshot()?.get("revision") ?: 0)
+                    "getReadiness" -> result.success(NotificationReadiness.from(applicationContext).asMap())
+                    "openExactAlarmSettings" -> runOnUiThread { result.success(openSettings(
+                        Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).setData(
+                            android.net.Uri.parse("package:$packageName")))) }
+                    "openNotificationSettings" -> runOnUiThread { result.success(openSettings(
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName))) }
                     "reconcileAlarms" -> result.success(ReminderAlarms(applicationContext).reconcile())
                     "replaceSnapshot" -> result.success(
                         ReminderAlarms(applicationContext).replaceSnapshot(requireNotNull(call.arguments as? Map<*, *>))
@@ -29,5 +38,14 @@ class MainActivity : FlutterActivity() {
                 result.error("scheduler_error", e.message ?: "Scheduler operation failed", null)
             }
         }
+    }
+
+    private fun openSettings(intent: Intent): Boolean = try {
+        startActivity(intent)
+        true
+    } catch (_: android.content.ActivityNotFoundException) {
+        false
+    } catch (_: SecurityException) {
+        false
     }
 }

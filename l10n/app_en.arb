@@ -51,6 +51,8 @@
       "alarmsWorking": "Alarms are working",
       "alarmsLate": "Alarms may be late",
       "allowExactAlarmsInSystemSettings": "Allow exact alarms for this app in system settings.",
+      "openExactAlarmSettings": "Open alarm settings",
+      "openNotificationSettings": "Open notification settings",
       "alarmsBlocked": "Alarms are blocked",
       "allowNotificationsAndExactAlarmsInSystemSettings": "Allow notifications and exact alarms in system settings.",
       "alarmsCouldNotBeScheduled": "Alarms could not be scheduled",

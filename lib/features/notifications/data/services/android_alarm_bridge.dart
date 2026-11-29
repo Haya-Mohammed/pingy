@@ -5,9 +5,40 @@ import '../../../reminders/domain/entities/reminder.dart';
 import '../../../reminders/domain/entities/reminder_sound.dart';
 import '../../../settings/domain/entities/app_reminder_settings.dart';
 
+class NotificationReadiness {
+  const NotificationReadiness({
+    required this.notificationsAllowed,
+    required this.exactAlarmsAllowed,
+    required this.channelBlocked,
+    required this.delivery,
+  });
+
+  final bool notificationsAllowed;
+  final bool exactAlarmsAllowed;
+  final bool channelBlocked;
+  final String delivery;
+}
+
 class AndroidAlarmBridge {
   static const _channel = MethodChannel('remindme/reminder_scheduler');
   const AndroidAlarmBridge();
+
+  Future<NotificationReadiness> getReadiness() async {
+    final value = await _channel.invokeMapMethod<String, Object?>('getReadiness');
+    if (value == null) throw StateError('Missing Android readiness');
+    return NotificationReadiness(
+      notificationsAllowed: value['notificationsAllowed'] == true,
+      exactAlarmsAllowed: value['exactAlarmsAllowed'] == true,
+      channelBlocked: value['channelBlocked'] == true,
+      delivery: value['delivery'] as String,
+    );
+  }
+
+  Future<bool> openExactAlarmSettings() async =>
+      await _channel.invokeMethod<bool>('openExactAlarmSettings') ?? false;
+
+  Future<bool> openNotificationSettings() async =>
+      await _channel.invokeMethod<bool>('openNotificationSettings') ?? false;
 
   Future<int> snapshotRevision() async =>
       (await _channel.invokeMethod<int>('snapshotRevision'))!;

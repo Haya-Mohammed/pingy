@@ -161,6 +161,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'اسمح بالتنبيهات الدقيقة لهذا التطبيق من إعدادات النظام.';
 
   @override
+  String get openExactAlarmSettings => 'فتح إعدادات التنبيهات';
+
+  @override
+  String get openNotificationSettings => 'فتح إعدادات الإشعارات';
+
+  @override
   String get alarmsBlocked => 'التنبيهات محظورة';
 
   @override

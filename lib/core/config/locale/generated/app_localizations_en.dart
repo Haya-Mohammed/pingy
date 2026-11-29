@@ -160,6 +160,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow exact alarms for this app in system settings.';
 
   @override
+  String get openExactAlarmSettings => 'Open alarm settings';
+
+  @override
+  String get openNotificationSettings => 'Open notification settings';
+
+  @override
   String get alarmsBlocked => 'Alarms are blocked';
 
   @override

@@ -53,6 +53,8 @@
       "alarmsWorking": "التنبيهات تعمل",
       "alarmsLate": "قد تتأخر التنبيهات",
       "allowExactAlarmsInSystemSettings": "اسمح بالتنبيهات الدقيقة لهذا التطبيق من إعدادات النظام.",
+      "openExactAlarmSettings": "فتح إعدادات التنبيهات",
+      "openNotificationSettings": "فتح إعدادات الإشعارات",
       "alarmsBlocked": "التنبيهات محظورة",
       "allowNotificationsAndExactAlarmsInSystemSettings": "اسمح بالإشعارات والتنبيهات الدقيقة من إعدادات النظام.",
       "alarmsCouldNotBeScheduled": "تعذّرت جدولة التنبيهات",

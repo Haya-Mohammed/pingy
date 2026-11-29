@@ -12,6 +12,7 @@ import '../../../reminders/presentation/cubit/reminder_form_cubit.dart';
 import '../../../reminders/presentation/cubit/reminders_cubit.dart';
 import '../../../reminders/presentation/cubit/reminders_state.dart';
 import '../../../reminders/presentation/screens/reminder_form_screen.dart';
+import '../../../notifications/data/services/local_notification_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -36,7 +37,17 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
-    if (result != null && mounted) await cubit.save(result);
+    if (result != null && mounted) {
+      final saved = await cubit.save(result);
+      if (saved && existing == null) {
+        try {
+          await sl<LocalNotificationService>().requestPermission();
+          await cubit.load();
+        } catch (_) {
+          // The reminder stays saved; the next resume retries readiness.
+        }
+      }
+    }
   }
 
   Future<void> remove(Reminder reminder) async {

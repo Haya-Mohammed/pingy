@@ -392,6 +392,18 @@ abstract class AppLocalizations {
   /// **'Allow exact alarms for this app in system settings.'**
   String get allowExactAlarmsInSystemSettings;
 
+  /// No description provided for @openExactAlarmSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open alarm settings'**
+  String get openExactAlarmSettings;
+
+  /// No description provided for @openNotificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open notification settings'**
+  String get openNotificationSettings;
+
   /// No description provided for @alarmsBlocked.
   ///
   /// In en, this message translates to:

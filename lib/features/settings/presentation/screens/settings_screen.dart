@@ -15,6 +15,7 @@ import 'package:remindme_app/features/settings/presentation/widgets/status_row.d
 import 'package:remindme_app/features/settings/presentation/widgets/theme_option.dart';
 
 import '../../../notifications/data/services/reminder_scheduler.dart';
+import '../../../notifications/data/services/android_alarm_bridge.dart';
 import '../../../reminders/presentation/cubit/reminders_cubit.dart';
 import '../../../reminders/presentation/cubit/reminders_state.dart';
 import '../cubit/settings_cubit.dart';
@@ -91,7 +92,25 @@ class SettingsScreen extends StatelessWidget {
         title = context.text.alarmsCouldNotBeScheduled;
         message = context.text.openTheAppAgainToRetry;
       }
-      return StatusRow(icon: icon, color: color, title: title, message: message);
+      return Column(
+        children: [
+          StatusRow(icon: icon, color: color, title: title, message: message),
+          if (error == ScheduleStatus.approximate || error == ScheduleStatus.blocked)
+            TextButton(
+              onPressed: () async {
+                const bridge = AndroidAlarmBridge();
+                if (error == ScheduleStatus.approximate) {
+                  await bridge.openExactAlarmSettings();
+                } else {
+                  await bridge.openNotificationSettings();
+                }
+              },
+              child: Text(error == ScheduleStatus.approximate
+                  ? context.text.openExactAlarmSettings
+                  : context.text.openNotificationSettings),
+            ),
+        ],
+      );
     }
 
     return Scaffold(
