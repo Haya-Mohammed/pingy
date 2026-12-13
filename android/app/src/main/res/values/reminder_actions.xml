@@ -1,0 +1,4 @@
+<resources>
+    <string name="reminder_action_dismiss">Dismiss</string>
+    <string name="reminder_action_snooze">Snooze</string>
+</resources>

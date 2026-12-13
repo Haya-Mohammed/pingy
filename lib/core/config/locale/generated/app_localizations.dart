@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @app_name.
   ///
   /// In en, this message translates to:
-  /// **'Remind Me'**
+  /// **'Pingy'**
   String get app_name;
 
   /// No description provided for @settings.
@@ -200,6 +200,24 @@ abstract class AppLocalizations {
   /// **'Message'**
   String get reminderMessage;
 
+  /// No description provided for @reminderDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder details'**
+  String get reminderDetails;
+
+  /// No description provided for @schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get schedule;
+
+  /// No description provided for @alertOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert options'**
+  String get alertOptions;
+
   /// No description provided for @oneTime.
   ///
   /// In en, this message translates to:
@@ -269,13 +287,13 @@ abstract class AppLocalizations {
   /// No description provided for @intervalRangeHint.
   ///
   /// In en, this message translates to:
-  /// **'14–1440 minutes (up to 24 hours)'**
+  /// **'15–1440 minutes (up to 24 hours)'**
   String get intervalRangeHint;
 
   /// No description provided for @intervalRangeError.
   ///
   /// In en, this message translates to:
-  /// **'Enter a period from 14 to 1440 minutes.'**
+  /// **'Enter a period from 15 to 1440 minutes.'**
   String get intervalRangeError;
 
   /// No description provided for @hourShort.
@@ -302,11 +320,161 @@ abstract class AppLocalizations {
   /// **'End time'**
   String get endTime;
 
+  /// No description provided for @dateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get dateRange;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get endDate;
+
+  /// No description provided for @clearStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear start date'**
+  String get clearStartDate;
+
+  /// No description provided for @clearEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear end date'**
+  String get clearEndDate;
+
+  /// No description provided for @anyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get anyDate;
+
+  /// No description provided for @clearDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date range'**
+  String get clearDateRange;
+
+  /// No description provided for @nextAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Next alert'**
+  String get nextAlert;
+
+  /// No description provided for @reminderIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get reminderIcon;
+
+  /// No description provided for @iconNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get iconNone;
+
+  /// No description provided for @iconWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get iconWork;
+
+  /// No description provided for @iconHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get iconHealth;
+
+  /// No description provided for @iconExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get iconExercise;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @pauseReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseReminder;
+
+  /// No description provided for @resumeReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeReminder;
+
   /// No description provided for @vibrate.
   ///
   /// In en, this message translates to:
   /// **'Vibrate'**
   String get vibrate;
+
+  /// No description provided for @reminderSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get reminderSound;
+
+  /// No description provided for @defaultSound.
+  ///
+  /// In en, this message translates to:
+  /// **'App default sound'**
+  String get defaultSound;
+
+  /// No description provided for @deviceSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Device sound'**
+  String get deviceSound;
+
+  /// No description provided for @audioFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio file'**
+  String get audioFile;
+
+  /// No description provided for @chooseDeviceSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose device sound'**
+  String get chooseDeviceSound;
+
+  /// No description provided for @chooseAudioFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose audio file'**
+  String get chooseAudioFile;
+
+  /// No description provided for @previewSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview sound'**
+  String get previewSound;
+
+  /// No description provided for @soundUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'That sound cannot be played. Choose another audio file.'**
+  String get soundUnavailable;
+
+  /// No description provided for @repairSound.
+  ///
+  /// In en, this message translates to:
+  /// **'This audio file is unavailable. Choose it again; the default sound is used meanwhile.'**
+  String get repairSound;
 
   /// No description provided for @reminders.
   ///
@@ -319,6 +487,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No reminders yet'**
   String get noReminders;
+
+  /// No description provided for @firstReminderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a title and a time. You can change it later.'**
+  String get firstReminderHint;
 
   /// No description provided for @noUpcoming.
   ///
@@ -389,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @allowExactAlarmsInSystemSettings.
   ///
   /// In en, this message translates to:
-  /// **'Allow exact alarms for this app in system settings.'**
+  /// **'Android may delay reminders while the app is closed because exact alarms are off. Allow exact alarms for on-time alerts, even without internet.'**
   String get allowExactAlarmsInSystemSettings;
 
   /// No description provided for @openExactAlarmSettings.
@@ -403,6 +577,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open notification settings'**
   String get openNotificationSettings;
+
+  /// No description provided for @enableNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable notifications'**
+  String get enableNotifications;
+
+  /// No description provided for @webKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this page open for web reminders. Hidden tabs may deliver late.'**
+  String get webKeepOpen;
+
+  /// No description provided for @webNotificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications in your browser to receive web reminders.'**
+  String get webNotificationsBlocked;
+
+  /// No description provided for @windowsBackgroundRefreshUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows background refresh could not be installed. Future recurring alerts may stop after one day.'**
+  String get windowsBackgroundRefreshUnavailable;
 
   /// No description provided for @alarmsBlocked.
   ///

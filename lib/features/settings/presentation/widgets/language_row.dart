@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
-// Todo: refactor, it's in every widget in the settings screen
-Color _a(Color color, double opacity) => color.withAlpha((opacity * 255).round());
+import '../settings_color.dart';
 
 class LanguageRow extends StatelessWidget {
-  const LanguageRow({required this.name, required this.selected, required this.onTap});
+  const LanguageRow({
+    super.key,
+    required this.name,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String name;
   final bool selected;
@@ -25,15 +29,18 @@ class LanguageRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   name,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: selected ? FontWeight.w800 : FontWeight.w600),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
                 ),
               ),
               Icon(
                 selected
                     ? Icons.radio_button_checked_rounded
                     : Icons.radio_button_unchecked_rounded,
-                color: selected ? scheme.primary : _a(scheme.onSurface, 0.35),
+                color: selected
+                    ? scheme.primary
+                    : settingsColorWithOpacity(scheme.onSurface, 0.35),
               ),
             ],
           ),

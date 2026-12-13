@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get_it/get_it.dart';
 import 'package:remindme_app/core/config/locale/generated/app_localizations.dart';
 import 'package:remindme_app/core/di/injection_container.dart';
 import 'package:remindme_app/core/services/clock.dart';
@@ -32,7 +31,7 @@ class _EmptyRepository implements ReminderRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('custom interval rejects 13 minutes and saves 14 minutes', (
+  testWidgets('custom interval rejects 14 minutes and saves 15 minutes', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -95,24 +94,60 @@ void main() {
     await tester.tap(find.text('24 h'));
     await tester.pumpAndSettle();
     expect(tester.widget<TextField>(input).controller!.text, '1440');
-    await tester.ensureVisible(input);
-    await tester.enterText(input, '13');
+    await tester.scrollUntilVisible(
+      input,
+      250,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('reminder_form_list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.enterText(input, '14');
     await tester.pumpAndSettle();
     expect(
-      find.text('Enter a period from 14 to 1440 minutes.'),
+      find.text('Enter a period from 15 to 1440 minutes.'),
       findsOneWidget,
     );
-    await tester.ensureVisible(find.text('Save'));
+    await tester.scrollUntilVisible(
+      find.text('Save'),
+      250,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('reminder_form_list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(saved, isNull);
 
-    await tester.ensureVisible(input);
-    await tester.enterText(input, '14');
+    await tester.scrollUntilVisible(
+      input,
+      -250,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('reminder_form_list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.enterText(input, '15');
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Save'));
+    await tester.scrollUntilVisible(
+      find.text('Save'),
+      250,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('reminder_form_list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
-    expect((saved!.schedule as IntervalSchedule).intervalMinutes, 14);
+    expect((saved!.schedule as IntervalSchedule).intervalMinutes, 15);
   });
 }

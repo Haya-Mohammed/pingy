@@ -4,20 +4,29 @@ enum AppStatus { success, warning, error, info }
 
 @immutable
 class AppStatusColors {
-  const AppStatusColors({required this.bg, required this.border, required this.text});
+  const AppStatusColors({
+    required this.bg,
+    required this.border,
+    required this.text,
+  });
 
   final Color bg;
   final Color border;
   final Color text;
 
   AppStatusColors copyWith({Color? bg, Color? border, Color? text}) =>
-      AppStatusColors(bg: bg ?? this.bg, border: border ?? this.border, text: text ?? this.text);
+      AppStatusColors(
+        bg: bg ?? this.bg,
+        border: border ?? this.border,
+        text: text ?? this.text,
+      );
 
-  static AppStatusColors lerp(AppStatusColors a, AppStatusColors b, double t) => AppStatusColors(
-    bg: Color.lerp(a.bg, b.bg, t)!,
-    border: Color.lerp(a.border, b.border, t)!,
-    text: Color.lerp(a.text, b.text, t)!,
-  );
+  static AppStatusColors lerp(AppStatusColors a, AppStatusColors b, double t) =>
+      AppStatusColors(
+        bg: Color.lerp(a.bg, b.bg, t)!,
+        border: Color.lerp(a.border, b.border, t)!,
+        text: Color.lerp(a.text, b.text, t)!,
+      );
 }
 
 @immutable

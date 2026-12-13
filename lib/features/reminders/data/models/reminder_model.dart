@@ -16,7 +16,8 @@ class ReminderModel {
   final String payload;
   ReminderModel(this.payload);
 
-  factory ReminderModel.fromJson(Map<String, dynamic> json) => ReminderModel(jsonEncode(json));
+  factory ReminderModel.fromJson(Map<String, dynamic> json) =>
+      ReminderModel(jsonEncode(json));
   Map<String, dynamic> toJson() => jsonDecode(payload) as Map<String, dynamic>;
   int get id => toJson()['id'] as int;
 
@@ -43,7 +44,10 @@ class ReminderModel {
             'date': schedule.date.toIso8601String(),
             'minute': schedule.minute,
           },
-          FixedTimeSchedule() => {'type': 'fixedTime', 'minute': schedule.minute},
+          FixedTimeSchedule() => {
+            'type': 'fixedTime',
+            'minute': schedule.minute,
+          },
           IntervalSchedule() => {
             'type': 'interval',
             'startMinute': schedule.startMinute,
@@ -55,7 +59,11 @@ class ReminderModel {
       'sound': switch (sound) {
         DefaultSound() => {'type': 'default'},
         DeviceUriSound() => {'type': 'deviceUri', 'uri': sound.uri},
-        PickedDocumentSound() => {'type': 'pickedDocument', 'uri': sound.uri},
+        PickedDocumentSound() => {
+          'type': 'pickedDocument',
+          'uri': sound.uri,
+          if (sound.displayName != null) 'displayName': sound.displayName,
+        },
       },
     });
   }
@@ -65,7 +73,8 @@ class ReminderModel {
     final schedule = row['schedule'] as Map<String, dynamic>;
     final sound = row['sound'] as Map<String, dynamic>;
     Set<int> weekdays() =>
-        (schedule['weekdays'] as List?)?.cast<int>().toSet() ?? ReminderWeekdays.all;
+        (schedule['weekdays'] as List?)?.cast<int>().toSet() ??
+        ReminderWeekdays.all;
     DateTime? date(String key) =>
         schedule[key] == null ? null : DateTime.parse(schedule[key] as String);
     return Reminder(
@@ -92,12 +101,18 @@ class ReminderModel {
           startDate: date('startDate'),
           endDate: date('endDate'),
         ),
-        _ => throw FormatException('Unknown reminder schedule', schedule['type']),
+        _ => throw FormatException(
+          'Unknown reminder schedule',
+          schedule['type'],
+        ),
       },
       sound: switch (sound['type']) {
         'default' => const DefaultSound(),
         'deviceUri' => DeviceUriSound(sound['uri']),
-        'pickedDocument' => PickedDocumentSound(sound['uri']),
+        'pickedDocument' => PickedDocumentSound(
+          sound['uri'],
+          displayName: sound['displayName'] as String?,
+        ),
         _ => throw FormatException('Unknown reminder sound', sound['type']),
       },
     );

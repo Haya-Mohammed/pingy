@@ -14,5 +14,7 @@ abstract final class AppRadius {
   static const BorderRadius pillAll = BorderRadius.all(Radius.circular(pill));
 
   /// Bottom sheets: rounded top corners only.
-  static const BorderRadius sheetTop = BorderRadius.vertical(top: Radius.circular(lg));
+  static const BorderRadius sheetTop = BorderRadius.vertical(
+    top: Radius.circular(lg),
+  );
 }

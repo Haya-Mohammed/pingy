@@ -51,7 +51,9 @@ class AppDropdownField<T> extends StatelessWidget {
             validator: validator,
             decoration: InputDecoration(
               errorText: (errorText?.isNotEmpty ?? false) ? errorText : null,
-              constraints: const BoxConstraints(minHeight: AppSizes.touchTargetMin),
+              constraints: const BoxConstraints(
+                minHeight: AppSizes.touchTargetMin,
+              ),
               contentPadding: EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,
                 vertical: AppSpacing.sm,
@@ -62,7 +64,9 @@ class AppDropdownField<T> extends StatelessWidget {
                 ? null
                 : Text(
                     itemLabel(value as T),
-                    style: context.textTheme.bodyLarge?.copyWith(color: c.disabledText),
+                    style: context.textTheme.bodyLarge?.copyWith(
+                      color: c.disabledText,
+                    ),
                   ),
             items: [
               for (final item in items)

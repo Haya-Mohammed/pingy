@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-Color _a(Color color, double opacity) => color.withAlpha((opacity * 255).round());
+import '../settings_color.dart';
 
 class SnoozeOption extends StatelessWidget {
   const SnoozeOption({
+    super.key,
     required this.minutes,
     required this.unit,
     required this.selected,
@@ -30,9 +31,13 @@ class SnoozeOption extends StatelessWidget {
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
           borderRadius: radius,
-          color: selected ? _a(scheme.primary, 0.14) : Colors.transparent,
+          color: selected
+              ? settingsColorWithOpacity(scheme.primary, 0.14)
+              : Colors.transparent,
           border: Border.all(
-            color: selected ? scheme.primary : _a(scheme.onSurface, 0.08),
+            color: selected
+                ? scheme.primary
+                : settingsColorWithOpacity(scheme.onSurface, 0.08),
             width: selected ? 1.5 : 1,
           ),
         ),

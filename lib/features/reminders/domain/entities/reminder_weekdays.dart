@@ -5,5 +5,6 @@ abstract final class ReminderWeekdays {
   static const Set<int> workWeek = {1, 2, 3, 4, 6, 7};
   static const Set<int> weekend = {5};
 
-  static bool sameDays(Set<int> a, Set<int> b) => a.length == b.length && a.containsAll(b);
+  static bool sameDays(Set<int> a, Set<int> b) =>
+      a.length == b.length && a.containsAll(b);
 }

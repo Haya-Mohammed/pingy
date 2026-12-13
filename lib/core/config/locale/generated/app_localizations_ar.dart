@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get app_name => 'ذكرني';
+  String get app_name => 'Pingy';
 
   @override
   String get settings => 'الإعدادات';
@@ -64,6 +64,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderMessage => 'الرسالة';
 
   @override
+  String get reminderDetails => 'تفاصيل التذكير';
+
+  @override
+  String get schedule => 'الموعد';
+
+  @override
+  String get alertOptions => 'خيارات التنبيه';
+
+  @override
   String get oneTime => 'مرة واحدة';
 
   @override
@@ -97,10 +106,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get customIntervalMinutes => 'فترة مخصصة (بالدقائق)';
 
   @override
-  String get intervalRangeHint => 'من ١٤ إلى ١٤٤٠ دقيقة (حتى ٢٤ ساعة)';
+  String get intervalRangeHint => 'من ١٥ إلى ١٤٤٠ دقيقة (حتى ٢٤ ساعة)';
 
   @override
-  String get intervalRangeError => 'أدخل فترة من ١٤ إلى ١٤٤٠ دقيقة.';
+  String get intervalRangeError => 'أدخل فترة من ١٥ إلى ١٤٤٠ دقيقة.';
 
   @override
   String get hourShort => 'س';
@@ -115,13 +124,93 @@ class AppLocalizationsAr extends AppLocalizations {
   String get endTime => 'وقت النهاية';
 
   @override
+  String get dateRange => 'نطاق التاريخ';
+
+  @override
+  String get startDate => 'تاريخ البداية';
+
+  @override
+  String get endDate => 'تاريخ النهاية';
+
+  @override
+  String get clearStartDate => 'مسح تاريخ البداية';
+
+  @override
+  String get clearEndDate => 'مسح تاريخ النهاية';
+
+  @override
+  String get anyDate => 'أي تاريخ';
+
+  @override
+  String get clearDateRange => 'مسح نطاق التاريخ';
+
+  @override
+  String get nextAlert => 'التنبيه القادم';
+
+  @override
+  String get reminderIcon => 'الأيقونة';
+
+  @override
+  String get iconNone => 'بلا أيقونة';
+
+  @override
+  String get iconWork => 'العمل';
+
+  @override
+  String get iconHealth => 'الصحة';
+
+  @override
+  String get iconExercise => 'الرياضة';
+
+  @override
+  String get inactive => 'غير نشط';
+
+  @override
+  String get pauseReminder => 'إيقاف مؤقت';
+
+  @override
+  String get resumeReminder => 'استئناف';
+
+  @override
   String get vibrate => 'اهتزاز';
+
+  @override
+  String get reminderSound => 'الصوت';
+
+  @override
+  String get defaultSound => 'صوت التطبيق الافتراضي';
+
+  @override
+  String get deviceSound => 'صوت الجهاز';
+
+  @override
+  String get audioFile => 'ملف صوتي';
+
+  @override
+  String get chooseDeviceSound => 'اختر صوت الجهاز';
+
+  @override
+  String get chooseAudioFile => 'اختر ملفًا صوتيًا';
+
+  @override
+  String get previewSound => 'معاينة الصوت';
+
+  @override
+  String get soundUnavailable => 'تعذر تشغيل هذا الصوت. اختر ملفًا صوتيًا آخر.';
+
+  @override
+  String get repairSound =>
+      'هذا الملف الصوتي غير متاح. اختره مرة أخرى؛ يُستخدم الصوت الافتراضي حاليًا.';
 
   @override
   String get reminders => 'التذكيرات';
 
   @override
   String get noReminders => 'لا توجد تذكيرات بعد';
+
+  @override
+  String get firstReminderHint =>
+      'ابدأ بعنوان ووقت للتذكير. يمكنك تغييره لاحقًا.';
 
   @override
   String get noUpcoming => 'لا يوجد موعد قادم';
@@ -158,13 +247,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get allowExactAlarmsInSystemSettings =>
-      'اسمح بالتنبيهات الدقيقة لهذا التطبيق من إعدادات النظام.';
+      'قد يؤخر أندرويد التذكيرات عند إغلاق التطبيق لأن التنبيهات الدقيقة غير مفعّلة. اسمح بها لتصل التذكيرات في وقتها حتى دون إنترنت.';
 
   @override
   String get openExactAlarmSettings => 'فتح إعدادات التنبيهات';
 
   @override
   String get openNotificationSettings => 'فتح إعدادات الإشعارات';
+
+  @override
+  String get enableNotifications => 'تفعيل الإشعارات';
+
+  @override
+  String get webKeepOpen =>
+      'أبقِ هذه الصفحة مفتوحة للتذكيرات على الويب. قد تتأخر التنبيهات في علامات التبويب المخفية.';
+
+  @override
+  String get webNotificationsBlocked =>
+      'اسمح بالإشعارات في المتصفح لتلقي التذكيرات على الويب.';
+
+  @override
+  String get windowsBackgroundRefreshUnavailable =>
+      'تعذر تفعيل تحديث التذكيرات في الخلفية على ويندوز. قد تتوقف التنبيهات المتكررة بعد يوم واحد.';
 
   @override
   String get alarmsBlocked => 'التنبيهات محظورة';

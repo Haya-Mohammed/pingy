@@ -52,7 +52,9 @@ class AppButton extends StatelessWidget {
     };
 
     final sizing = ButtonStyle(
-      minimumSize: WidgetStatePropertyAll(Size(expand ? double.infinity : 0, height)),
+      minimumSize: WidgetStatePropertyAll(
+        Size(expand ? double.infinity : 0, height),
+      ),
       padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: hPad)),
       textStyle: WidgetStatePropertyAll(
         size == AppButtonSize.sm ? text.labelMedium : text.labelLarge,
@@ -79,7 +81,9 @@ class AppButton extends StatelessWidget {
           return pressed(s) ? c.primaryMuted : c.surface;
         }),
         side: WidgetStateProperty.resolveWith<BorderSide?>(
-          (s) => BorderSide(color: disabled(s) ? c.disabledBorder : c.primaryBorderMuted),
+          (s) => BorderSide(
+            color: disabled(s) ? c.disabledBorder : c.primaryBorderMuted,
+          ),
         ),
       ),
       AppButtonVariant.ghost => ButtonStyle(
@@ -96,8 +100,13 @@ class AppButton extends StatelessWidget {
     final content = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (icon != null) ...[Icon(icon, size: AppSizes.iconMd), SizedBox(width: AppSpacing.sm)],
-        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        if (icon != null) ...[
+          Icon(icon, size: AppSizes.iconMd),
+          SizedBox(width: AppSpacing.sm),
+        ],
+        Flexible(
+          child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
       ],
     );
 
@@ -113,13 +122,26 @@ class AppButton extends StatelessWidget {
       ],
     );
 
-    final VoidCallback? onTap = onPressed == null ? null : (loading ? _noop : onPressed);
+    final VoidCallback? onTap = onPressed == null
+        ? null
+        : (loading ? _noop : onPressed);
 
     return switch (variant) {
-      AppButtonVariant.primary ||
-      AppButtonVariant.danger => FilledButton(onPressed: onTap, style: style, child: child),
-      AppButtonVariant.secondary => OutlinedButton(onPressed: onTap, style: style, child: child),
-      AppButtonVariant.ghost => TextButton(onPressed: onTap, style: style, child: child),
+      AppButtonVariant.primary || AppButtonVariant.danger => FilledButton(
+        onPressed: onTap,
+        style: style,
+        child: child,
+      ),
+      AppButtonVariant.secondary => OutlinedButton(
+        onPressed: onTap,
+        style: style,
+        child: child,
+      ),
+      AppButtonVariant.ghost => TextButton(
+        onPressed: onTap,
+        style: style,
+        child: child,
+      ),
     };
   }
 }

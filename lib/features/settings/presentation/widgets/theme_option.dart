@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-Color _a(Color color, double opacity) => color.withAlpha((opacity * 255).round());
+import '../settings_color.dart';
 
 class ThemeOption extends StatelessWidget {
   const ThemeOption({
+    super.key,
     required this.icon,
     required this.label,
     required this.selected,
@@ -28,9 +29,13 @@ class ThemeOption extends StatelessWidget {
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
           borderRadius: radius,
-          color: selected ? _a(scheme.primary, 0.14) : Colors.transparent,
+          color: selected
+              ? settingsColorWithOpacity(scheme.primary, 0.14)
+              : Colors.transparent,
           border: Border.all(
-            color: selected ? scheme.primary : _a(scheme.onSurface, 0.08),
+            color: selected
+                ? scheme.primary
+                : settingsColorWithOpacity(scheme.onSurface, 0.08),
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -44,7 +49,11 @@ class ThemeOption extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, size: 26, color: selected ? scheme.primary : scheme.onSurfaceVariant),
+                  Icon(
+                    icon,
+                    size: 26,
+                    color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     label,

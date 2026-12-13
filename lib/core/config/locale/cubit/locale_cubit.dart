@@ -10,7 +10,8 @@ class LocaleCubit extends Cubit<LocaleState> {
 
   final LocaleStorageService storageService;
 
-  LocaleCubit(this.storageService) : super(LocaleState(_restoreLocale(storageService)));
+  LocaleCubit(this.storageService)
+    : super(LocaleState(_restoreLocale(storageService)));
 
   static Locale _restoreLocale(LocaleStorageService storage) {
     final savedCode = storage.getLocaleCode();
@@ -21,8 +22,12 @@ class LocaleCubit extends Cubit<LocaleState> {
   }
 
   Future<void> changeLocale(Locale locale) async {
-    final target = supportedLocales.where((l) => l.languageCode == locale.languageCode).firstOrNull;
-    if (target == null || target.languageCode == state.locale.languageCode) return;
+    final target = supportedLocales
+        .where((l) => l.languageCode == locale.languageCode)
+        .firstOrNull;
+    if (target == null || target.languageCode == state.locale.languageCode) {
+      return;
+    }
 
     emit(LocaleState(target));
     try {
@@ -33,7 +38,11 @@ class LocaleCubit extends Cubit<LocaleState> {
   }
 
   Future<void> toggleLocale() {
-    final current = supportedLocales.indexWhere((l) => l.languageCode == state.locale.languageCode);
-    return changeLocale(supportedLocales[(current + 1) % supportedLocales.length]);
+    final current = supportedLocales.indexWhere(
+      (l) => l.languageCode == state.locale.languageCode,
+    );
+    return changeLocale(
+      supportedLocales[(current + 1) % supportedLocales.length],
+    );
   }
 }

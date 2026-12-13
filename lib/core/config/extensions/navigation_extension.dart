@@ -12,5 +12,6 @@ extension NavigationExtension on BuildContext {
     String newRoute,
     bool Function(Route<dynamic>) predicate, {
     Object? arguments,
-  }) => Navigator.of(this).pushNamedAndRemoveUntil<T>(newRoute, predicate, arguments: arguments);
+  }) => Navigator.of(this)
+      .pushNamedAndRemoveUntil<T>(newRoute, predicate, arguments: arguments);
 }

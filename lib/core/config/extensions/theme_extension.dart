@@ -10,7 +10,6 @@ extension AppThemeContext on BuildContext {
   bool get isDark => theme.brightness == Brightness.dark;
 
   AppColorsExtension get colors =>
-      theme.extension<AppColorsExtension>() ?? (isDark ? AppColors.dark : AppColors.light);
-
-
+      theme.extension<AppColorsExtension>() ??
+      (isDark ? AppColors.dark : AppColors.light);
 }

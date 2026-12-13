@@ -18,7 +18,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/notifications/injections.dart';
 import '../../features/notifications/domain/repositories/local_notification_repository.dart';
 import '../../features/reminders/injections.dart';
-import '../../features/reminders/reminder_repository.dart';
 import '../../features/settings/presentation/cubit/settings_cubit.dart';
 import '../../features/reminders/presentation/cubit/reminders_cubit.dart';
 
@@ -32,9 +31,6 @@ Future<void> initDependencies() async {
   /// Features
   registerNotificationDependencies();
   await sl<LocalNotificationRepository>().initialize();
-  sl.registerLazySingleton<ReminderRepository>(
-    () => ReminderRepository(sl(), sl()),
-  );
   registerReminderDependencies(sl);
   sl.registerLazySingleton<SettingsCubit>(
     () => SettingsCubit(sl(), reschedule: () => sl<RemindersCubit>().load()),

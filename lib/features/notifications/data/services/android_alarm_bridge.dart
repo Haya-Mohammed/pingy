@@ -24,7 +24,9 @@ class AndroidAlarmBridge {
   const AndroidAlarmBridge();
 
   Future<NotificationReadiness> getReadiness() async {
-    final value = await _channel.invokeMapMethod<String, Object?>('getReadiness');
+    final value = await _channel.invokeMapMethod<String, Object?>(
+      'getReadiness',
+    );
     if (value == null) throw StateError('Missing Android readiness');
     return NotificationReadiness(
       notificationsAllowed: value['notificationsAllowed'] == true,
@@ -60,9 +62,10 @@ class AndroidAlarmBridge {
       'defaultSound': switch (settings.defaultSound) {
         DefaultSound() => {'type': 'default'},
         DeviceUriSound(:final uri) => {'type': 'deviceUri', 'uri': uri},
-        PickedDocumentSound(:final uri) => {
+        PickedDocumentSound(:final uri, :final displayName) => {
           'type': 'pickedDocument',
           'uri': uri,
+          'displayName': ?displayName,
         },
       },
       'snoozeMinutes': settings.snoozeMinutes,

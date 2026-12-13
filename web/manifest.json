@@ -1,6 +1,6 @@
 {
-    "name": "Remind Me",
-    "short_name": "Remind Me",
+    "name": "Pingy",
+    "short_name": "Pingy",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",

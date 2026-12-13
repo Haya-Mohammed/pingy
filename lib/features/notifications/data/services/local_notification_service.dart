@@ -6,6 +6,8 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'web_notification_bridge.dart';
+
 class LocalNotificationService {
   LocalNotificationService({bool Function()? showOnLockScreen})
     : showOnLockScreen = showOnLockScreen ?? (() => true);
@@ -29,9 +31,18 @@ class LocalNotificationService {
       );
 
   Future<void> initialize() async {
-    // Browsers cannot deliver scheduled notifications. Keep reminder storage
-    // available without depending on a service worker at app startup.
-    if (kIsWeb) return;
+    // The web scheduler owns its page timer and service worker notifications.
+    if (kIsWeb) {
+      tz.initializeTimeZones();
+      try {
+        tz.setLocalLocation(
+          tz.getLocation(const BrowserNotificationBridge().timeZone()),
+        );
+      } catch (_) {
+        tz.setLocalLocation(tz.getLocation('UTC'));
+      }
+      return;
+    }
     await _initializeTimezone();
 
     const androidSettings = AndroidInitializationSettings(
@@ -48,7 +59,7 @@ class LocalNotificationService {
       android: androidSettings,
       iOS: darwinSettings,
       windows: WindowsInitializationSettings(
-        appName: 'Remind Me',
+        appName: 'Pingy',
         appUserModelId: 'RemindMe.App',
         guid: 'a349e79e-299a-4c90-8a99-e37ecef329a0',
       ),

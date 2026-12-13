@@ -82,7 +82,10 @@ class AppTextField extends StatelessWidget {
         helperText: helperText,
         errorText: (errorText?.isNotEmpty ?? false) ? errorText : null,
         constraints: const BoxConstraints(minHeight: AppSizes.touchTargetMin),
-        contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
         suffixIcon: suffixIcon == null
             ? null

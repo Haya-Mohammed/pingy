@@ -22,8 +22,14 @@ Failure mapExceptionToFailure(Object error) {
     BadRequestException() ||
     ConflictException() ||
     ValidationException() => ValidationFailure(message: m, statusCode: c),
-    TooManyRequestsException() => TooManyRequestsFailure(message: m, statusCode: c),
-    RequestTimeoutException() => RequestTimeoutFailure(message: m, statusCode: c),
+    TooManyRequestsException() => TooManyRequestsFailure(
+      message: m,
+      statusCode: c,
+    ),
+    RequestTimeoutException() => RequestTimeoutFailure(
+      message: m,
+      statusCode: c,
+    ),
     ServerException() => ServerFailure(message: m, statusCode: c),
     CacheException() => CacheFailure(message: m, statusCode: c),
     UnknownException() => UnexpectedFailure(message: m, statusCode: c),

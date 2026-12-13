@@ -7,5 +7,6 @@ class AppFieldLabel extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Text(label, style: context.textTheme.titleSmall);
+  Widget build(BuildContext context) =>
+      Text(label, style: context.textTheme.titleSmall);
 }

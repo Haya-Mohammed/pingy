@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remindme_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:remindme_app/features/reminders/domain/entities/reminder_sound.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -41,4 +42,35 @@ void main() {
     expect(settings.state.firstDayOfWeek, 1);
     await settings.close();
   });
+
+  test(
+    'snooze and picked default sound persist and trigger rescheduling',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      var reschedules = 0;
+      final settings = SettingsCubit(
+        prefs,
+        reschedule: () async {
+          reschedules++;
+        },
+      );
+      expect(settings.state.snoozeMinutes, 10);
+      await settings.setSnoozeMinutes(15);
+      await settings.setDefaultSound(
+        const PickedDocumentSound('content://audio/7', displayName: 'Bell'),
+      );
+      final restored = SettingsCubit(prefs);
+      expect(restored.state.snoozeMinutes, 15);
+      expect(
+        restored.state.defaultSound,
+        isA<PickedDocumentSound>()
+            .having((sound) => sound.uri, 'uri', 'content://audio/7')
+            .having((sound) => sound.displayName, 'displayName', 'Bell'),
+      );
+      expect(reschedules, 2);
+      await settings.close();
+      await restored.close();
+    },
+  );
 }

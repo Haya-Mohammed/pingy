@@ -1,0 +1,11 @@
+package com.haya.pingy
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+
+class ReminderBootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        runAlarmWork { ReminderAlarms(context).reconcile() }
+    }
+}

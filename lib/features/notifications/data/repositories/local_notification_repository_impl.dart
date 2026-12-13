@@ -29,7 +29,9 @@ class LocalNotificationRepositoryImpl implements LocalNotificationRepository {
     final date = notification.scheduledDate;
 
     if (date == null) {
-      throw ArgumentError('scheduledDate is required for scheduled notifications.');
+      throw ArgumentError(
+        'scheduledDate is required for scheduled notifications.',
+      );
     }
 
     return service.scheduleNotification(
@@ -48,5 +50,6 @@ class LocalNotificationRepositoryImpl implements LocalNotificationRepository {
   Future<void> cancelAllNotifications() => service.cancelAllNotifications();
 
   @override
-  Future<List<int>> getPendingNotificationIds() => service.getPendingNotificationIds();
+  Future<List<int>> getPendingNotificationIds() =>
+      service.getPendingNotificationIds();
 }

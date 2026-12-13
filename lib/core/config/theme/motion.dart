@@ -7,7 +7,8 @@ abstract final class AppMotion {
   static const easing = Cubic(0.4, 0.0, 0.2, 1.0);
 
   static Duration resolve(BuildContext context, Duration duration) {
-    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return reduceMotion ? Duration.zero : duration;
   }
 }

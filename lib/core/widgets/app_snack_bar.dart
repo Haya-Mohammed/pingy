@@ -33,14 +33,20 @@ class AppSnackBar {
             borderRadius: AppRadius.mdAll,
             side: BorderSide(color: s.border),
           ),
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
           content: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(_icon(status), color: s.text),
               SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(message, style: context.textTheme.bodyMedium?.copyWith(color: s.text)),
+                child: Text(
+                  message,
+                  style: context.textTheme.bodyMedium?.copyWith(color: s.text),
+                ),
               ),
             ],
           ),

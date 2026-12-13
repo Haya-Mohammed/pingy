@@ -12,7 +12,10 @@ abstract final class AppRouter {
     return switch (settings.name) {
       AppRoutes.home => _route(
         settings,
-        BlocProvider.value(value: sl<RemindersCubit>(), child: const HomeScreen()),
+        BlocProvider.value(
+          value: sl<RemindersCubit>(),
+          child: const HomeScreen(),
+        ),
       ),
       AppRoutes.settings => _route(settings, const SettingsScreen()),
       _ => _route(settings, const _NotFoundPage()),

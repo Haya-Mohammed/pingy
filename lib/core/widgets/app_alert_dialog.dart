@@ -38,7 +38,10 @@ class AppAlertDialog {
             ],
           ),
           content: Text(content),
-          actionsPadding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          actionsPadding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
           actions: [
             AppButton(
               label: cancelText,
@@ -49,7 +52,9 @@ class AppAlertDialog {
             ),
             AppButton(
               label: actionText,
-              variant: destructive ? AppButtonVariant.danger : AppButtonVariant.primary,
+              variant: destructive
+                  ? AppButtonVariant.danger
+                  : AppButtonVariant.primary,
               size: AppButtonSize.sm,
               expand: false,
               onPressed: () => Navigator.of(ctx).pop(true),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-Color _a(Color color, double opacity) => color.withAlpha((opacity * 255).round());
+Color _a(Color color, double opacity) =>
+    color.withAlpha((opacity * 255).round());
 
 /// Soft colored light behind the content. The glass panels blur this, which is
 /// what makes the frosted effect visible, so put it behind any screen that
@@ -34,9 +35,15 @@ class GlassBackdrop extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Color.alphaBlend(_a(scheme.primary, dark ? 0.18 : 0.10), scheme.surface),
+                Color.alphaBlend(
+                  _a(scheme.primary, dark ? 0.18 : 0.10),
+                  scheme.surface,
+                ),
                 scheme.surface,
-                Color.alphaBlend(_a(scheme.tertiary, dark ? 0.14 : 0.08), scheme.surface),
+                Color.alphaBlend(
+                  _a(scheme.tertiary, dark ? 0.14 : 0.08),
+                  scheme.surface,
+                ),
               ],
             ),
           ),

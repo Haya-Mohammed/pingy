@@ -14,7 +14,8 @@ class AppShimmer extends StatefulWidget {
   State<AppShimmer> createState() => _AppShimmerState();
 }
 
-class _AppShimmerState extends State<AppShimmer> with SingleTickerProviderStateMixin {
+class _AppShimmerState extends State<AppShimmer>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
@@ -28,7 +29,8 @@ class _AppShimmerState extends State<AppShimmer> with SingleTickerProviderStateM
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     if (reduceMotion) {
       _controller.stop();
       _controller.value = 0;
@@ -75,7 +77,9 @@ class AppSkeletonBlock extends StatelessWidget {
     decoration: BoxDecoration(
       color: context.colors.surfaceMuted,
       shape: circular ? BoxShape.circle : BoxShape.rectangle,
-      borderRadius: circular ? null : BorderRadius.circular(pill ? AppRadius.pill : AppRadius.sm),
+      borderRadius: circular
+          ? null
+          : BorderRadius.circular(pill ? AppRadius.pill : AppRadius.sm),
     ),
   );
 }

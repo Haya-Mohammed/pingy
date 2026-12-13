@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-Color _a(Color color, double opacity) => color.withAlpha((opacity * 255).round());
-
 class StatusRow extends StatelessWidget {
   const StatusRow({
+    super.key,
     required this.icon,
     required this.color,
     required this.title,
@@ -30,10 +29,20 @@ class StatusRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  title,
+                  style: text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 if (message.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(message, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                  Text(
+                    message,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ],
             ),

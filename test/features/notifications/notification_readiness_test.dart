@@ -5,17 +5,18 @@ import 'package:remindme_app/features/notifications/data/services/android_alarm_
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('remindme/reminder_scheduler');
-  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
   test('decodes blocked channel and opens notification settings', () async {
     messenger.setMockMethodCallHandler(channel, (call) async {
       if (call.method == 'getReadiness') {
         return {
-        'notificationsAllowed': true,
-        'exactAlarmsAllowed': true,
-        'channelBlocked': true,
-        'delivery': 'blocked',
+          'notificationsAllowed': true,
+          'exactAlarmsAllowed': true,
+          'channelBlocked': true,
+          'delivery': 'blocked',
         };
       }
       if (call.method == 'openNotificationSettings') return true;
@@ -34,10 +35,10 @@ void main() {
     messenger.setMockMethodCallHandler(channel, (call) async {
       if (call.method == 'getReadiness') {
         return {
-        'notificationsAllowed': true,
-        'exactAlarmsAllowed': false,
-        'channelBlocked': false,
-        'delivery': 'approximate',
+          'notificationsAllowed': true,
+          'exactAlarmsAllowed': false,
+          'channelBlocked': false,
+          'delivery': 'approximate',
         };
       }
       if (call.method == 'openExactAlarmSettings') return true;

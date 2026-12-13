@@ -15,5 +15,7 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x1F2C2C2A), offset: Offset(0, 8), blurRadius: 24),
   ];
 
-  static List<BoxShadow> focus(Color color) => [BoxShadow(color: color, spreadRadius: 3)];
+  static List<BoxShadow> focus(Color color) => [
+    BoxShadow(color: color, spreadRadius: 3),
+  ];
 }

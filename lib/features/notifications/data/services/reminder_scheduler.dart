@@ -3,8 +3,9 @@ import '../../../reminders/domain/entities/reminder_schedule.dart';
 import '../../../reminders/domain/repositories/reminder_repository.dart';
 import '../../../settings/domain/entities/app_reminder_settings.dart';
 import 'android_alarm_bridge.dart';
+import '../../domain/entities/schedule_status.dart';
 
-enum ScheduleStatus { scheduled, approximate, blocked, unscheduled }
+export '../../domain/entities/schedule_status.dart';
 
 class ReminderScheduler {
   const ReminderScheduler(this.bridge, this.repository);
@@ -32,8 +33,9 @@ class ReminderScheduler {
                 item.oneTimeStatus != OneTimeStatus.scheduled ||
                 rule.minute != event['oneTimeMinute'] ||
                 rule.date.toIso8601String().split('T').first !=
-                    event['oneTimeDate'])
+                    event['oneTimeDate']) {
               continue;
+            }
             final updated = Reminder(
               id: item.id,
               title: item.title,

@@ -91,7 +91,9 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         titleTextStyle: text.titleLarge,
-        systemOverlayStyle: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        systemOverlayStyle: isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: c.surface,
@@ -122,7 +124,9 @@ class AppTheme {
       dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: isDark ? c.surfaceMuted : c.textPrimary,
-        contentTextStyle: text.bodyMedium!.copyWith(color: isDark ? c.textPrimary : c.textInverse),
+        contentTextStyle: text.bodyMedium!.copyWith(
+          color: isDark ? c.textPrimary : c.textInverse,
+        ),
         shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
         behavior: SnackBarBehavior.floating,
       ),
@@ -160,7 +164,9 @@ class AppTheme {
           (s) => s.contains(WidgetState.selected) ? c.primary : c.surface,
         ),
         side: WidgetStateBorderSide.resolveWith(
-          (s) => BorderSide(color: s.contains(WidgetState.selected) ? c.primary : c.border),
+          (s) => BorderSide(
+            color: s.contains(WidgetState.selected) ? c.primary : c.border,
+          ),
         ),
         shape: RoundedRectangleBorder(borderRadius: AppRadius.smAll),
       ),

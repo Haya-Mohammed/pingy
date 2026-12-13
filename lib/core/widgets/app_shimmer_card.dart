@@ -12,7 +12,8 @@ class AppShimmerCard extends StatefulWidget {
   State<AppShimmerCard> createState() => _AppShimmerCardState();
 }
 
-class _AppShimmerCardState extends State<AppShimmerCard> with SingleTickerProviderStateMixin {
+class _AppShimmerCardState extends State<AppShimmerCard>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),

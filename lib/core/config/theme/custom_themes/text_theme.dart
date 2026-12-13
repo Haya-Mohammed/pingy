@@ -6,7 +6,12 @@ abstract final class AppTextTheme {
   static const String fontFamily = 'Cairo';
   static const List<String> fontFallback = ['IBM Plex Sans Arabic'];
 
-  static TextStyle _style(double size, FontWeight weight, Color color, {double height = 1.3}) {
+  static TextStyle _style(
+    double size,
+    FontWeight weight,
+    Color color, {
+    double height = 1.3,
+  }) {
     return TextStyle(
       fontFamily: fontFamily,
       fontFamilyFallback: fontFallback,
@@ -36,9 +41,19 @@ abstract final class AppTextTheme {
       headlineSmall: h3,
       titleLarge: h3, // AppBar title
       titleMedium: _style(16, FontWeight.w600, primary, height: 1.5),
-      titleSmall: _style(14, FontWeight.w500, primary, height: 1.7), // bodySmallMedium
+      titleSmall: _style(
+        14,
+        FontWeight.w500,
+        primary,
+        height: 1.7,
+      ), // bodySmallMedium
       bodyLarge: _style(16, FontWeight.w400, primary, height: 1.7), // body
-      bodyMedium: _style(14, FontWeight.w400, secondary, height: 1.7), // bodySmall
+      bodyMedium: _style(
+        14,
+        FontWeight.w400,
+        secondary,
+        height: 1.7,
+      ), // bodySmall
       bodySmall: _style(12, FontWeight.w500, secondary, height: 1.5), // caption
       labelLarge: _style(16, FontWeight.w600, primary),
       labelMedium: _style(14, FontWeight.w500, primary),

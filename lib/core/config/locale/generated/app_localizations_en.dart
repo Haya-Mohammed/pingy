@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get app_name => 'Remind Me';
+  String get app_name => 'Pingy';
 
   @override
   String get settings => 'Settings';
@@ -63,6 +63,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderMessage => 'Message';
 
   @override
+  String get reminderDetails => 'Reminder details';
+
+  @override
+  String get schedule => 'Schedule';
+
+  @override
+  String get alertOptions => 'Alert options';
+
+  @override
   String get oneTime => 'One time';
 
   @override
@@ -96,10 +105,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customIntervalMinutes => 'Custom period (minutes)';
 
   @override
-  String get intervalRangeHint => '14–1440 minutes (up to 24 hours)';
+  String get intervalRangeHint => '15–1440 minutes (up to 24 hours)';
 
   @override
-  String get intervalRangeError => 'Enter a period from 14 to 1440 minutes.';
+  String get intervalRangeError => 'Enter a period from 15 to 1440 minutes.';
 
   @override
   String get hourShort => 'h';
@@ -114,13 +123,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endTime => 'End time';
 
   @override
+  String get dateRange => 'Date range';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String get clearStartDate => 'Clear start date';
+
+  @override
+  String get clearEndDate => 'Clear end date';
+
+  @override
+  String get anyDate => 'Any date';
+
+  @override
+  String get clearDateRange => 'Clear date range';
+
+  @override
+  String get nextAlert => 'Next alert';
+
+  @override
+  String get reminderIcon => 'Icon';
+
+  @override
+  String get iconNone => 'None';
+
+  @override
+  String get iconWork => 'Work';
+
+  @override
+  String get iconHealth => 'Health';
+
+  @override
+  String get iconExercise => 'Exercise';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get pauseReminder => 'Pause';
+
+  @override
+  String get resumeReminder => 'Resume';
+
+  @override
   String get vibrate => 'Vibrate';
+
+  @override
+  String get reminderSound => 'Sound';
+
+  @override
+  String get defaultSound => 'App default sound';
+
+  @override
+  String get deviceSound => 'Device sound';
+
+  @override
+  String get audioFile => 'Audio file';
+
+  @override
+  String get chooseDeviceSound => 'Choose device sound';
+
+  @override
+  String get chooseAudioFile => 'Choose audio file';
+
+  @override
+  String get previewSound => 'Preview sound';
+
+  @override
+  String get soundUnavailable =>
+      'That sound cannot be played. Choose another audio file.';
+
+  @override
+  String get repairSound =>
+      'This audio file is unavailable. Choose it again; the default sound is used meanwhile.';
 
   @override
   String get reminders => 'Reminders';
 
   @override
   String get noReminders => 'No reminders yet';
+
+  @override
+  String get firstReminderHint =>
+      'Start with a title and a time. You can change it later.';
 
   @override
   String get noUpcoming => 'No upcoming occurrence';
@@ -157,13 +247,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allowExactAlarmsInSystemSettings =>
-      'Allow exact alarms for this app in system settings.';
+      'Android may delay reminders while the app is closed because exact alarms are off. Allow exact alarms for on-time alerts, even without internet.';
 
   @override
   String get openExactAlarmSettings => 'Open alarm settings';
 
   @override
   String get openNotificationSettings => 'Open notification settings';
+
+  @override
+  String get enableNotifications => 'Enable notifications';
+
+  @override
+  String get webKeepOpen =>
+      'Keep this page open for web reminders. Hidden tabs may deliver late.';
+
+  @override
+  String get webNotificationsBlocked =>
+      'Allow notifications in your browser to receive web reminders.';
+
+  @override
+  String get windowsBackgroundRefreshUnavailable =>
+      'Windows background refresh could not be installed. Future recurring alerts may stop after one day.';
 
   @override
   String get alarmsBlocked => 'Alarms are blocked';

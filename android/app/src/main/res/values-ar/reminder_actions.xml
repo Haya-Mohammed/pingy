@@ -1,0 +1,4 @@
+<resources>
+    <string name="reminder_action_dismiss">تجاهل</string>
+    <string name="reminder_action_snooze">تأجيل</string>
+</resources>

@@ -3,7 +3,12 @@ import '../../domain/entities/reminder_schedule.dart';
 import '../../domain/entities/reminder_sound.dart';
 import '../../domain/entities/reminder_weekdays.dart';
 
-enum ReminderFormError { titleRequired, scheduleRequired, oneTimeNotFuture, noDaysSelected }
+enum ReminderFormError {
+  titleRequired,
+  scheduleRequired,
+  oneTimeNotFuture,
+  noDaysSelected,
+}
 
 enum ReminderKind { interval, daily, oneTime }
 
@@ -28,7 +33,9 @@ class ReminderFormState {
       title: reminder.title,
       message: reminder.message,
       schedule: schedule,
-      weekdays: schedule is RecurringSchedule ? schedule.weekdays : ReminderWeekdays.all,
+      weekdays: schedule is RecurringSchedule
+          ? schedule.weekdays
+          : ReminderWeekdays.all,
       sound: reminder.sound,
       iconKey: reminder.iconKey,
       vibrate: reminder.vibrate,
@@ -64,8 +71,10 @@ class ReminderFormState {
     String? iconKey,
     bool clearIcon = false,
     bool? vibrate,
+    bool? enabled,
   }) {
-    final scheduleChanged = schedule != null && !identical(schedule, this.schedule);
+    final scheduleChanged =
+        schedule != null && !identical(schedule, this.schedule);
     return ReminderFormState(
       reminderId: reminderId,
       title: title ?? this.title,
@@ -75,7 +84,11 @@ class ReminderFormState {
       sound: sound ?? this.sound,
       iconKey: clearIcon ? null : iconKey ?? this.iconKey,
       vibrate: vibrate ?? this.vibrate,
-      enabled: scheduleChanged && oneTimeStatus != OneTimeStatus.scheduled ? true : enabled,
+      enabled:
+          enabled ??
+          (scheduleChanged && oneTimeStatus != OneTimeStatus.scheduled
+              ? true
+              : this.enabled),
       oneTimeStatus: scheduleChanged ? OneTimeStatus.scheduled : oneTimeStatus,
     );
   }

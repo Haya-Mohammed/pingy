@@ -168,7 +168,14 @@ void main() {
     expect(edited.id, original.id);
     expect(edited.title, 'Stretch');
     expect(edited.message, 'After lunch');
-    expect(edited.schedule, same(original.schedule));
+    final originalSchedule = original.schedule as IntervalSchedule;
+    final editedSchedule = edited.schedule as IntervalSchedule;
+    expect(editedSchedule.startMinute, originalSchedule.startMinute);
+    expect(editedSchedule.endMinute, originalSchedule.endMinute);
+    expect(editedSchedule.intervalMinutes, originalSchedule.intervalMinutes);
+    expect(editedSchedule.weekdays, originalSchedule.weekdays);
+    expect(editedSchedule.startDate, originalSchedule.startDate);
+    expect(editedSchedule.endDate, originalSchedule.endDate);
     expect(edited.sound, isA<DefaultSound>());
     expect(edited.iconKey, isNull);
     expect(edited.vibrate, isTrue);

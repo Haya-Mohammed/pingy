@@ -2,7 +2,8 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
-Color _a(Color color, double opacity) => color.withAlpha((opacity * 255).round());
+Color _a(Color color, double opacity) =>
+    color.withAlpha((opacity * 255).round());
 
 /// Frosted glass panel: blurred backdrop, translucent gradient fill, thin
 /// light border and a soft shadow.
@@ -50,7 +51,10 @@ class GlassSurface extends StatelessWidget {
                   _a(Colors.white, dark ? 0.06 : 0.38),
                 ],
               ),
-              border: Border.all(color: _a(Colors.white, dark ? 0.20 : 0.80), width: 1.2),
+              border: Border.all(
+                color: _a(Colors.white, dark ? 0.20 : 0.80),
+                width: 1.2,
+              ),
             ),
             child: Material(
               type: MaterialType.transparency,

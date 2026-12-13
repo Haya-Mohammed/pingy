@@ -43,6 +43,7 @@ class ReminderFormCubit extends Cubit<ReminderFormState> {
   void setIconKey(String? iconKey) =>
       emit(state.copyWith(iconKey: iconKey, clearIcon: iconKey == null));
   void setVibrate(bool vibrate) => emit(state.copyWith(vibrate: vibrate));
+  void setEnabled(bool enabled) => emit(state.copyWith(enabled: enabled));
 
   Set<ReminderFormError> validate(
     Clock clock,
@@ -75,8 +76,9 @@ class ReminderFormCubit extends Cubit<ReminderFormState> {
     int count = 3,
   }) {
     if (state.schedule == null ||
-        (state.schedule is RecurringSchedule && state.weekdays.isEmpty))
+        (state.schedule is RecurringSchedule && state.weekdays.isEmpty)) {
       return const [];
+    }
     return calculator.preview(
       _draft(state.reminderId ?? 0),
       clock.now(),

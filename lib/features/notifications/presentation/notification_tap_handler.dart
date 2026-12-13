@@ -10,7 +10,9 @@ class NotificationTapHandler {
 
   StreamSubscription<String?>? _subscription;
 
-  Future<void> initialize({required void Function(NotificationPayload payload) onTap}) async {
+  Future<void> initialize({
+    required void Function(NotificationPayload payload) onTap,
+  }) async {
     // Listen first so no new tap events are missed.
     _subscription = service.onNotificationTap.listen((value) {
       onTap(NotificationPayload.decode(value));

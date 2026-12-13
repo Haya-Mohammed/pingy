@@ -27,11 +27,18 @@ class AppErrorView extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: BoxDecoration(color: context.colors.errorBg, shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                color: context.colors.errorBg,
+                shape: BoxShape.circle,
+              ),
               child: Icon(icon, size: 32, color: context.colors.errorText),
             ),
             SizedBox(height: AppSpacing.md),
-            Text(message, style: context.textTheme.bodyLarge, textAlign: TextAlign.center),
+            Text(
+              message,
+              style: context.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
             SizedBox(height: AppSpacing.lg),
             AppButton(
               label: context.text.retry,

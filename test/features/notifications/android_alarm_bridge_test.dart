@@ -4,6 +4,7 @@ import 'package:remindme_app/features/notifications/data/services/android_alarm_
 import 'package:remindme_app/features/reminders/domain/entities/reminder.dart';
 import 'package:remindme_app/features/reminders/domain/entities/reminder_schedule.dart';
 import 'package:remindme_app/features/settings/domain/entities/app_reminder_settings.dart';
+import 'package:remindme_app/features/reminders/domain/entities/reminder_sound.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -53,4 +54,29 @@ void main() {
       expect(calls.last.arguments['acknowledgedEventIds'], ['old']);
     },
   );
+
+  test('changed app default reaches the native snapshot', () async {
+    Map? captured;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      captured = call.arguments as Map;
+      return 9;
+    });
+    await const AndroidAlarmBridge().replaceSnapshot(
+      revision: 9,
+      reminders: const [],
+      settings: const AppReminderSettings(
+        defaultSound: PickedDocumentSound(
+          'content://audio/9',
+          displayName: 'Chime',
+        ),
+        snoozeMinutes: 15,
+      ),
+    );
+    expect(captured?['defaultSound'], {
+      'type': 'pickedDocument',
+      'uri': 'content://audio/9',
+      'displayName': 'Chime',
+    });
+    expect(captured?['snoozeMinutes'], 15);
+  });
 }

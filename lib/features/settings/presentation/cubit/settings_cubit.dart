@@ -97,7 +97,11 @@ class SettingsCubit extends Cubit<AppReminderSettings> {
   static String _encodeSound(ReminderSound sound) => jsonEncode(switch (sound) {
     DefaultSound() => {'type': 'default'},
     DeviceUriSound(:final uri) => {'type': 'deviceUri', 'uri': uri},
-    PickedDocumentSound(:final uri) => {'type': 'pickedDocument', 'uri': uri},
+    PickedDocumentSound(:final uri, :final displayName) => {
+      'type': 'pickedDocument',
+      'uri': uri,
+      'displayName': ?displayName,
+    },
   });
 
   static ReminderSound _decodeSound(String? raw) {
@@ -106,7 +110,10 @@ class SettingsCubit extends Cubit<AppReminderSettings> {
       final map = jsonDecode(raw) as Map<String, dynamic>;
       return switch (map['type']) {
         'deviceUri' => DeviceUriSound(map['uri'] as String),
-        'pickedDocument' => PickedDocumentSound(map['uri'] as String),
+        'pickedDocument' => PickedDocumentSound(
+          map['uri'] as String,
+          displayName: map['displayName'] as String?,
+        ),
         _ => const DefaultSound(),
       };
     } catch (_) {
